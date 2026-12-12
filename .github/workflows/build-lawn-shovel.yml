@@ -2,6 +2,7 @@
 # 关键保证：
 #  1) 固定签名密钥 → 每次构建证书一致，手机可直接覆盖升级
 #  2) versionName / versionCode 由构建号显式注入并回读校验
+#     （独立仓库 run_number 加 1000 基数，避免低于旧包无法覆盖）
 #  3) APK 内显示的版本、构建号、签名指纹与安装包真实属性一致
 #  4) 构建完成后用 apksigner verify + aapt2 dump badging 做双重实证
 
@@ -71,8 +72,10 @@ jobs:
           (
             set -e
             echo "=== 0. 构建参数（版本与签名的唯一真源） ==="
-            BUILD_NAME="7.0.5"
-            BUILD_NUMBER="$GITHUB_RUN_NUMBER"
+            BUILD_NAME="7.0.6"
+            # 独立仓库的 run_number 从 1 起，加基数保证高于旧仓库最后一次
+            # 构建号（56），手机可直接覆盖安装；之后仍每次递增。
+            BUILD_NUMBER="$((GITHUB_RUN_NUMBER + 1000))"
             SIGN_FP_SHORT="4C2F605152CF"
             SIGN_FP_FULL="4C2F605152CF8783A5E35DC579AFA3E66E31EC67F256D50A2E06310334C35E22"
             KS_PASS="lJ5L53J76SJ1hHcAFGWywxlf"
