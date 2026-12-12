@@ -54,15 +54,21 @@ jobs:
                   except urllib.error.HTTPError as e:
                       try: return e.code, json.load(e)
                       except Exception: return e.code, {}
-              code, cur = req(base)
-              sha = cur.get('sha') if code == 200 and isinstance(cur, dict) else None
               body = {'message': '自动构建产物: ' + name,
                       'content': base64.b64encode(open(src, 'rb').read()).decode(),
                       'branch': 'main'}
-              if sha: body['sha'] = sha
-              code, res = req(base, 'PUT', body)
-              print('上传', name, 'HTTP', code, res.get('message', '')[:80], flush=True)
-              return 0 if code in (200, 201) else 1
+              # 22MB APK 的 base64 上传偶发 5xx / 超时，带 sha 重取与 3 次重试
+              for attempt in range(3):
+                  code, cur = req(base)
+                  sha = cur.get('sha') if code == 200 and isinstance(cur, dict) else None
+                  put = dict(body)
+                  if sha: put['sha'] = sha
+                  code, res = req(base, 'PUT', put)
+                  print('上传', name, 'HTTP', code,
+                        res.get('message', '')[:80], '尝试', attempt + 1, flush=True)
+                  if code in (200, 201): return 0
+                  import time; time.sleep(5)
+              return 1
           if sys.argv[1] == 'read':
               read_text(sys.argv[2], sys.argv[3])
           else:
