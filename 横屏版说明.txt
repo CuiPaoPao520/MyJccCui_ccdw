@@ -1,7 +1,8 @@
-《铲铲大王:小崔自制版》v7.12.1 · 第四十轮（左栏滑块与拖拽交换 +0.0.1）
-主题：羁绊/装备滑块切换 / 备战席直接拖 / 任意位置拖动互换 / 按钮避让与放大
+《铲铲大王:小崔自制版》v7.12.2 · 第四十一轮（装备详情与道具直拖 +0.0.1）
+主题：再点装备弹详情 / 点面板外自动关闭 / 装备与道具拖到植物即生效
 
 ★ 版本
+  v7.12.1 → v7.12.2（装备详情浮窗、道具直拖、法球奖励直穿，常规微调 +0.0.1）。
   v7.12.0 → v7.12.1（左栏滑块、拖拽交换、按钮避让，常规微调 +0.0.1）。
   v7.11.1 → v7.12.0（交互修复、长按详情与装备法球闭环，特大版本 +0.1.0）。
   v7.11.0 → v7.11.1（贴边组件统一内缩，常规微调 +0.0.1）。
@@ -60,6 +61,56 @@
   大厅 / 段位 / 战绩 / 庭院天赋 / 成就殿堂 / 图鉴 / 兑换码 /
   无尽 / 每日挑战 / 动态天气 / 旅行商人 / 奥恩神器 /
   城邦 16 选 3 / 海克斯 / 联机对战，一律不改。
+
+★ 第四十一轮清单（装备详情与道具直拖）
+  零、范围
+   0) 不改动任何玩法数值；补装备详情交互、道具直拖穿戴 /
+      使用闭环，并打磨细节反馈。
+  一、装备详情浮窗
+   1) 新增 _equipDetailIndex / _equipDetailId；
+      _tftEquipCell.onTap 改走 _onEquipCellTap：
+      首点 _onItemTap 选中并高亮适配植物；再点同一件
+      _equipDetailIndex = i 展开详情；点详情对应格则收起。
+   2) _equipDetailLines：品质 / 说明 / 转职 / 配方 /
+      同配方候选数 / _equipStatLine 全词条 / 用法 / 关闭提示；
+      _buildEquipDetailOverlay 为左栏右侧玻璃卡，带
+      EquipIcon 动画、推荐给谁、× 关闭、内部滚动。
+   3) 点面板外自动关闭：Stack 最底层加
+      if (_equipDetailIndex>=0) 的 translucent 全屏
+      GestureDetector -> _closeEquipDetail；面板自身
+      opaque 吃点击，上层组件先赢竞技场不误关。
+   4) _onBenchTap / _onCellTap / _onShopCardTap、
+      各 Draggable.onDragStarted 与 _tidyStock 也收起；
+      索引失效时详情卡静默不显示，详情态边框用品级色。
+  二、装备 / 道具拖到植物即生效
+   5) 新增 DragPayload 载荷 'loot' 与 'boardOrb'；
+      棋盘 DragTarget.onWillAccept / _onDropToCell 增分支，
+      equipDrag 金色落点光环涵盖三类；
+      备战席 DragTarget 也接受装备 / 道具落到已有植物格，
+      分发到 _onDropToBenchUnit。
+   6) 新增 _equipLooseToPlant / _equipBenchFromStock /
+      _equipLooseToBench：临时入库存再走原穿戴真源
+      （_equipFromStock），复用合成确认、适配高亮、hp 同步。
+   7) _useDuplicatorOn：拖复制器到指定棋子只复制这一株，
+      校验次级 1~3 费、牌库剩余、备战位与原 _tryMerge。
+   8) _onDropLoot / _onDropBoardOrb / _onDropToBenchUnit：
+      复制器 / 法球 / 装备法球分别兑现；空格有明确提示；
+      满 3 件则法球保留并提示。
+   9) _openOrb 增 equipTarget / benchTarget；法球拖到植物
+      身上开出的装备优先直接穿到该植物，满 3 件才回库。
+  三、道具 UI 与细节
+  10) _lootOrbChip / _duplicatorChip 数量 >0 时包
+      Draggable；_boardEquipOrbs 浮层改带索引循环并包
+      Draggable；feedback 用 _tftDragGhost /
+      _TftEquipOrbFace，childWhenDragging 半透明，
+      原点击开启 / 拾取逻辑不变。
+  11) 拖起收详情、落点金框、拾取光环、飘字与 hint 全部补齐。
+  四、兼容
+  12) 84 株卡池、四品质羁绊、4 场景、残局试炼、牌库限制、
+      三星五费大招、双指缩放、玻璃 UI、弹出式商店、
+      左栏滑块、任意位置拖拽交换、长按详情、装备法球闭环、
+      小小英雄拾取与云端链路全部沿用。
+  13) README / 复现文档 / 项目完整说明 同步 v7.12.2 与构建号示例。
 
 ★ 第四十轮清单（左栏滑块与拖拽交换）
   零、范围
@@ -937,7 +988,7 @@
   · 逻辑、数值、存档格式一律未动
 
 五、版本与签名
-  versionName 7.12.1（pubspec 7.12.1+1，云构建与 APK 内一致）
+  versionName 7.12.2（pubspec 7.12.2+1，云构建与 APK 内一致）
   versionCode 取构建号，逐次严格递增
   固定证书 SHA-256
   4C:2F:60:51:52:CF:87:83:A5:E3:5D:C5:79:AF:A3:E6:6E:31:EC:67:F2:56:D5:0A:2E:06:31:03:34:C3:5E:22
