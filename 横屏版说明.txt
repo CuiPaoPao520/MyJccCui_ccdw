@@ -1,7 +1,8 @@
-《铲铲大王:小崔自制版》v7.11.1 · 第三十八轮（边缘内缩微调 +0.0.1）
-主题：所有贴边面板统一向内收缩，圆形按钮不再被屏幕边缘吞掉
+《铲铲大王:小崔自制版》v7.12.0 · 第三十九轮（交互与装备闭环打磨 +0.1.0）
+主题：开始按钮不再被挡 / 拖拽上场补回 / 按住看详情 / 装备栏满化法球
 
 ★ 版本
+  v7.11.1 → v7.12.0（交互修复、长按详情与装备法球闭环，特大版本 +0.1.0）。
   v7.11.0 → v7.11.1（贴边组件统一内缩，常规微调 +0.0.1）。
   v7.10.0 → v7.11.0（按金铲铲实战截图复刻界面层级，特大版本 +0.1.0）。
   v7.9.0 → v7.10.0（底部操作区全面重写，特大版本 +0.1.0）。
@@ -58,6 +59,55 @@
   大厅 / 段位 / 战绩 / 庭院天赋 / 成就殿堂 / 图鉴 / 兑换码 /
   无尽 / 每日挑战 / 动态天气 / 旅行商人 / 奥恩神器 /
   城邦 16 选 3 / 海克斯 / 联机对战，一律不改。
+
+★ 第三十九轮清单（交互与装备闭环打磨）
+  零、范围
+   0) 修 4 类真实问题：开始按钮被挡、备战席拖不上场、
+      长按无详情、装备栏满后装备凭空消失；玩法数值零改动。
+  一、开始战斗遮挡修复
+   1) 底部备战席 Positioned 的 right 由 rightW + pad 改为
+      rightW*1.55 + edge + pad，把整个右下操作区让出来；
+      传给 _tftBenchRow 的实际宽度同步收窄 9 格仍居中 82%。
+   2) _tftBattleZone 的 Positioned 移到备战席之后（Stack 上层），
+      胶囊左半边 hit-test 不再被备战席末端虚影抢走。
+  二、拖拽上场深度补回
+   3) _unitDragEnabled 由 _canOperate && _dragLayoutMode 改为
+      _canOperate；新界面没有旧「✥ 拖动摆放」开关，旧门槛会让
+      棋盘 DragTarget.onWillAccept 直接拒绝 bench 载荷。
+   4) 两处「请先开启拖动摆放」误导提示改掉；备战席点击改走
+      _onBenchTap 真源；LongPressDraggable 加 onDragStarted /
+      onDragEnd 关闭详情；备战席→场上 / 场上换位 / 拖回备战席
+      全部沿用 _dropBenchToCell / _dropPlantToCell / _dropPlantToBench。
+  三、按住看详情、松开关闭
+   5) 新增 _inspectVisible / Title / Sub / Lines / Color / Timer，
+      _beginInspectHold(260ms Timer) / _endInspectHold / _inspectWrap。
+      Listener(translucent) 收原始指针，不进手势竞技场。
+   6) _unitInspectLines：费用 / 星级 / 羁绊 / 职业 / 生命攻击 /
+      射程攻速 / 阳光 / 技能 / 法力 / 装备 / 说明；
+      _zombieInspectLines：类型 / 血量 / 移速 / 啃食 / 位置 /
+      状态 / 锁定目标 / 特性。
+   7) _buildInspectOverlay 为右上 IgnorePointer 玻璃详情卡，
+      松手即关；接入商店抽屉卡、备战席、场上植物手柄，
+      并为每个僵尸加第 3.5 层透明长按命中区。
+  四、装备栏满载闭环
+   8) 新增 kEquipStockCap=10、BoardEquipOrb 与 _boardEquipOrbs；
+      _giveEquip 成为所有「装备进库存」唯一入口（整理 / 读档
+      恢复 / 法球拾取仍直接写列表）。
+   9) 库存 <10 正常入库；已满则 _spawnBoardEquipOrb 在棋盘
+      随机落点生成装备法球（上限 12 颗）+ 提示与飘字。
+  10) _tryPickEquipOrb：栏仍满时 _equipFullHintCd 节流提示
+      「装备栏满了…暂时无法拾取」且保留法球；腾格后入库、
+      加拾取光环与飘字并刷新指纹。
+  11) _updateLegend 把法球加入自动寻目标（金币 > 法球 > 阳光）、
+      驱动 phase 呼吸并触摸拾取；_buildLegendLayer 增
+      _TftEquipOrbFace 渐变球体（可点击，装备短名 + 光晕）。
+  12) boardOrbs 字段写入临时存档并在 _applySnapshot 恢复；
+      _restart 清空法球与提示冷却。
+  五、兼容
+  13) 84 株卡池、四品质羁绊、4 场景、残局试炼、牌库限制、
+      三星五费大招、双指缩放、玻璃 UI、弹出式商店、小小英雄
+      拾取、拖拽浮影 / 绿红落点框 / 飞卡动画与云端链路全部沿用。
+  14) README / 复现文档 / 项目完整说明 同步 v7.12.0 与构建号示例。
 
 ★ 第三十八轮清单（边缘内缩微调 · 纯坐标）
   零、范围
@@ -841,7 +891,7 @@
   · 逻辑、数值、存档格式一律未动
 
 五、版本与签名
-  versionName 7.11.1（pubspec 7.11.1+1，云构建与 APK 内一致）
+  versionName 7.12.0（pubspec 7.12.0+1，云构建与 APK 内一致）
   versionCode 取构建号，逐次严格递增
   固定证书 SHA-256
   4C:2F:60:51:52:CF:87:83:A5:E3:5D:C5:79:AF:A3:E6:6E:31:EC:67:F2:56:D5:0A:2E:06:31:03:34:C3:5E:22
