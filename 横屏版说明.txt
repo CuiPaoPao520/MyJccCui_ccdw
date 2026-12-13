@@ -1,7 +1,8 @@
-《铲铲大王:小崔自制版》v7.7.0 · 第三十三轮（多场景与残局试炼 +0.1.0）
-主题：章节地形 / 暮光之战 / 工匠级特效 / 装备智能推荐 / 新手引导全量补全
+《铲铲大王:小崔自制版》v7.8.0 · 第三十四轮（对局 UI 全量重写 +0.1.0）
+主题：Stack + Positioned 绝对定位复刻金铲铲横屏分区与层级
 
 ★ 版本
+  v7.7.0 → v7.8.0（对局界面全量重写为绝对定位横屏手游结构，特大版本 +0.1.0）。
   v7.6.2 → v7.7.0（多场景地形、残局试炼、特效与装备打磨，特大版本 +0.1.0）。
   v7.6.1 → v7.6.2（城邦真随机、开场动画、退出确认、立体僵尸，常规 +0.0.1）。
   v7.6.0 → v7.6.1（新手教程、大厅显眼入口、收拢板块深度打磨，常规 +0.0.1）。
@@ -53,6 +54,57 @@
   大厅 / 段位 / 战绩 / 庭院天赋 / 成就殿堂 / 图鉴 / 兑换码 /
   无尽 / 每日挑战 / 动态天气 / 旅行商人 / 奥恩神器 /
   城邦 16 选 3 / 海克斯 / 联机对战，一律不改。
+
+★ 第三十四轮清单（对局 UI 全量重写）
+  零、范围
+   0) 大厅保留不动；本轮只重写对局 UI 层，不新增 / 修改任何玩法逻辑方法，
+      所有回调仍走 _onShopCardTap / _buyXp / _refreshShop / _startBattle /
+      _onDropToCell / _onDropToBench / _combineInStock / _setLayout 等原有真源。
+  一、全局框架
+   1) _buildGameScaffold 整体替换：外层 Padding + Column + Row 的流式布局废弃，
+      改为单 Stack(fit: StackFit.expand) + 一组 Positioned 悬浮面板；
+      深色半透明径向遮罩让边缘 UI 区稍暗、中央棋盘区最亮。
+   2) 尺寸表全部由屏幕尺寸直接推导：topH / stripH / benchH / shopH /
+      sideW / ecoH / battleH / boardTop / boardBottom / boardW / boardH / frame。
+      棋盘格边 = min((boardW-2frame)/8, (boardH-2frame)/6)，四边留白。
+  二、区域一：顶部信息栏（Top 悬浮）
+   3) Positioned(left:0, top:0, right:0, height:topH)，半透明深色底 + 圆角胶囊；
+      正中 waveLabel(_wave) 回合指示器 + 小型倒计时条（残局用备战剩余秒数，
+      常规用天空阳光计时），左上「❤️ 血量」+ 小小英雄圆位，右上「💰 金币」
+      + 每 10 金亮一盏的 5 粒利息点（_interestNow）。
+  三、区域二：左侧羁绊 / 功能栏（Left 贴边）
+   4) 上半 _sortedTraitBook 图标 + 数字（如 蘑 2/4），点击 setState 置
+      _traitInspectKey 并向右弹原有百科详情浮窗（对齐改 -0.62）。
+   5) 下半独立 2×5 装备格（最多 10 格），样式与羁绊栏区分；点击选中、
+      Draggable 拖拽、DragTarget 互拖合成均复用原有逻辑，反馈为半透明浮影。
+   6) 最左下经济区：金币、Lv.$_level 与 $_xp/$_xpNeed 经验进度条、
+      买经验 $_xpBuyCost 金、刷新 $_refreshGoldCost 金，集中便于快速决策。
+  四、区域三：右侧玩家 / 战况栏（Right 贴边）
+   7) 窄半透明战况栏：第 N 波、剩余僵尸 X/Y、战斗/备战阶段，底部保留
+      「‹ 结束并回大厅」入口（FittedBox 防溢出）。
+   8) 右下金币悬浮按钮点击 _setLayout('shop', !_shopCollapsed) 展开/收起商店；
+      「开始战斗」大按钮备战阶段按 _pulse 呼吸高亮，点击 _startBattle()。
+  五、区域四：中央棋盘（Center 最大化）
+   9) _tftBoardArea / _tftBoardFrame 自绘棋盘外框、6×8 DragTarget 网格、
+      BattlePainter 精绘层、中文名称层、拖拽手柄、天空阳光、飘字；
+      双指缩放平移 Listener 与 _boardPan* 状态原样复用。
+  10) 棋盘上方窄条：海克斯组 / 已见数、天气名与剩余波数、城邦与场景名。
+  六、区域五：底部双层操作区（Bottom 贴底）
+  11) 上层 9 格深灰备战席：DragTarget 接 plant/bench，格内 LongPressDraggable
+      带浮影；下层 5 张正方形商店卡：左下角费用、中心植物名与立绘，
+      卡牌下方无密集文字；极小锁定商店锁图标在左、刷新按钮在右。
+  12) 卡牌边长同时受商店层高度与可用宽度约束，保证正方形且不溢出。
+  七、交互与反馈
+  13) _buildCell 新增 dropValid / equipDrag：可放置绿框 0xFF76FF03、
+      不可放置红框 0xFFFF5252、装备落点金框 + _DropRingPainter 高亮光圈。
+  14) 所有按钮经 _Pressable 按压缩放；_TftFlyCard 在购买时先播 300ms
+      飞向备战席位移动画再调 _onShopCardTap（纯 UI、不改购买逻辑）。
+  15) _tftFs 统一兜底字号 ≥12sp，全部中文；原有城邦 / 海克斯 / 选秀 /
+      暂停 / 图鉴 / 开场动画等浮层与 shouldRepaint 节流全部保留。
+  八、兼容
+  16) 84 株卡池、四品质羁绊、28 城邦、4 场景地形、残局试炼、装备系统、
+      临时存档版本 6、双指缩放、收拢偏好与云端构建链路全部沿用不动。
+  17) README / 复现文档 / 项目完整说明 同步 v7.8.0 与构建号示例。
 
 ★ 第三十三轮清单（多场景与残局试炼）
   一、PvZ 经典多场景与地形机制
@@ -604,7 +656,7 @@
   · 逻辑、数值、存档格式一律未动
 
 五、版本与签名
-  versionName 7.7.0（pubspec 7.7.0+1，云构建与 APK 内一致）
+  versionName 7.8.0（pubspec 7.8.0+1，云构建与 APK 内一致）
   versionCode 取构建号，逐次严格递增
   固定证书 SHA-256
   4C:2F:60:51:52:CF:87:83:A5:E3:5D:C5:79:AF:A3:E6:6E:31:EC:67:F2:56:D5:0A:2E:06:31:03:34:C3:5E:22
