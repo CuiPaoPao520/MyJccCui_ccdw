@@ -1,7 +1,8 @@
-《铲铲大王:小崔自制版》v7.13.0 · 第四十二轮（四档僵尸素材与羁绊组成平衡 +0.1.0）
-主题：2~5 费僵尸素材 / 骨架光效打磨 / 10 条新羁绊与 ±3 组成平衡
+《铲铲大王:小崔自制版》v7.13.1 · 第四十三轮（拆卸器 / 娱乐羁绊加强 / 三冠冕修复 +0.0.1）
+主题：长按面板互斥 / 装备拆卸器 / 赏金花福星加强 / 三冠冕全位置爆金币
 
 ★ 版本
+  v7.13.0 → v7.13.1（拆卸器、娱乐羁绊加强、三冠冕修复，常规微调 +0.0.1）。
   v7.12.2 → v7.13.0（四档僵尸素材、骨架光效、羁绊组成平衡，特大版本 +0.1.0）。
   v7.12.1 → v7.12.2（装备详情浮窗、道具直拖、法球奖励直穿，常规微调 +0.0.1）。
   v7.12.0 → v7.12.1（左栏滑块、拖拽交换、按钮避让，常规微调 +0.0.1）。
@@ -62,6 +63,61 @@
   大厅 / 段位 / 战绩 / 庭院天赋 / 成就殿堂 / 图鉴 / 兑换码 /
   无尽 / 每日挑战 / 动态天气 / 旅行商人 / 奥恩神器 /
   城邦 16 选 3 / 海克斯 / 联机对战，一律不改。
+
+★ 第四十三轮清单（拆卸器 / 娱乐羁绊加强 / 三冠冕修复）
+  零、范围
+   0) 修长按面板重叠、三冠冕不触发两个 bug；
+      新增装备拆卸器；加强赏金花 / 福星娱乐羁绊。
+
+  一、长按面板互斥
+   1) _openPlantMenu 取消 _inspectTimer、置
+      _inspectVisible=false、收起装备详情与拆卸器就绪态。
+   2) Stack 中 _buildInspectOverlay /
+      _buildEquipDetailOverlay 加 _longPressPlantId < 0。
+   3) 菜单由 Center 改 Alignment(0,-0.16) 上移、宽度略收。
+   4) 新增 _plantMenuItemChip 内联装备明细 + 单件「卸」；
+      _unequipOneFromMenu 复用 _giveEquip / _applyHexBoosts。
+
+  二、装备拆卸器
+   5) kRemover / kRemoverStartCount(=1) / _removers /
+      _removerArmed；loot 存档加 [6] 位持久化。
+   6) lootColor / lootName / paintLootGlyph 补冷蓝
+      六角底座 + 钳爪 + 断环造型；_grantLoot 发奖。
+   7) _useRemoverOnPlant / _useRemoverOnBench：
+      卸下全部装备、满库落棋盘法球、仅成功才消耗；
+      _onDropLoot / _onDropToBenchUnit 增分支，
+      点选模式由 _onCellTap / _onBenchTap 兑现。
+   8) _buildCell 的 removerTarget 冷蓝呼吸框 +
+      _DropRingPainter；_removerChip 可点「用」可拖。
+   9) 产出：法球奖励表四档、收菜掉落池、
+      冠冕吐金币奖励池，开局赠送 1 个。
+
+  三、娱乐羁绊加强
+  10) kBountyLuckCap 8→12，新增「超限宝箱」档。
+  11) _bountyOnLoss 攒箱 2 + 赏金花/福星档位叠加。
+  12) _bountyCashout 金币上限 90→160、福星 ×1.6、
+      联动 +35、至尊 +30 / 超限 +40、最多 6 份开箱、
+      福星棱彩保留 2/3 幸运。
+  13) _bountyRollDrop 池加拆卸器 / 高级复制器 /
+      ＋200 阳光 / ＋60 阳光币；羁绊书与面板文案同步。
+
+  四、三冠冕修复
+  14) kCrownIds 由 {'spatula','pan','goldpan'} 修正为
+      {'crown','pancrown','goldpan'}。
+  15) _checkCrownEgg 依次查场上 / 备战席 / 装备库，
+      装备库凑齐用 kCrownStockHolder(-2) 哨兵，
+      任一处齐了就持续吐金币，不要求棋子上场。
+  16) _updateCrownSpitter 按位置算落点，
+      间隔 0.18~0.45s、上限 32 枚、道具率 12%，
+      奖励池加拆卸器；读档下一帧自动重判。
+
+  五、兼容
+  17) 84 株卡池、26 条 ±3 平衡羁绊、2~5 费僵尸素材、
+      装备详情与道具直拖、长按详情、装备法球闭环、
+      左栏滑块、任意拖拽交换、小小英雄拾取与云端链路
+      全部沿用。
+  18) README / 复现文档 / 项目完整说明 同步 v7.13.1
+      与构建号示例。
 
 ★ 第四十二轮清单（四档僵尸素材与羁绊组成平衡）
   零、范围
@@ -1045,7 +1101,7 @@
   · 逻辑、数值、存档格式一律未动
 
 五、版本与签名
-  versionName 7.13.0（pubspec 7.13.0+1，云构建与 APK 内一致）
+  versionName 7.13.1（pubspec 7.13.1+1，云构建与 APK 内一致）
   versionCode 取构建号，逐次严格递增
   固定证书 SHA-256
   4C:2F:60:51:52:CF:87:83:A5:E3:5D:C5:79:AF:A3:E6:6E:31:EC:67:F2:56:D5:0A:2E:06:31:03:34:C3:5E:22
