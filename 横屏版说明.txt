@@ -1,7 +1,8 @@
-《铲铲大王:小崔自制版》v7.28.0 · 第五十八轮（备战席可收拢 / 立绘主角化 +0.1.0）
-主题：像商店一样展开收拢 / 高度与立绘放大 / 文字弱化
+《铲铲大王:小崔自制版》v7.29.0 · 第五十九轮（收拢态拖放与浮层避让 +0.1.0）
+主题：细条变落点 / 情境信息 / 切换与卡片避让
 
 ★ 版本
+  v7.28.0 → v7.29.0（收拢态拖放与浮层避让，+0.1.0）。
   v7.27.0 → v7.28.0（备战席收拢 + 立绘放大，+0.1.0）。
   v7.26.0 → v7.27.0（选中态闭环与操作卡精致化，+0.1.0）。
   v7.25.0 → v7.26.0（选中植物侧栏操作卡，+0.1.0）。
@@ -78,6 +79,58 @@
   大厅 / 段位 / 战绩 / 庭院天赋 / 成就殿堂 / 图鉴 / 兑换码 /
   无尽 / 每日挑战 / 动态天气 / 旅行商人 / 奥恩神器 /
   城邦 16 选 3 / 海克斯 / 联机对战，一律不改。
+
+★ 第五十九轮清单（收拢态拖放与浮层避让）
+  零、细条变拖放落点
+   0) _tftBenchCollapsedStrip 改带 key
+      的 DragTarget<DragPayload>。
+   1) onWillAccept 收 plant / bench /
+      equip / loot / boardOrb，
+      且要求 _canOperate。
+   2) onAccept 直接写 _layout['benchTft']
+      = false、_layout['focus'] = false
+      并 saveLayoutPrefs，
+      不嵌 _setLayout 的 setState。
+   3) plant 再走 _onDropToBench 退回备战席，
+      bench 只展开，
+      装备 / 道具类展开后提示
+      「拖到具体植物上即可穿戴 / 使用」。
+   4) builder 按 cand.isNotEmpty
+      把渐变、顶边、图标与文案
+      整体切成 kSafe 青绿高亮，
+      文案变「松手自动展开备战席」。
+
+  一、情境信息
+   5) 优先级：已选中单位（名称 + 星级）
+      → 装备栏满 10/10 与棋盘法球数
+      → 可上场株数。
+   6) 收拢时也不丢关键状态，
+      选中 / 满栏 / 人口一眼可见。
+
+  二、切换与避让
+   7) AnimatedSwitcher 加显式 ValueKey
+      与 layoutBuilder（Stack 底部居中
+      叠放 pastChildren + currentChild），
+      高低不同切换不跳变。
+   8) 两个构建方法改命名参数，
+      key 真正挂到根 Widget。
+   9) 格子行宽 0.82 → 0.78，
+      收拢胶囊 ConstrainedBox
+      maxWidth w*0.11 + FittedBox 缩放，
+      小屏不压最后一格。
+  10) 备战席操作卡 bottom 由 benchH
+      改按 battleH + edge + gap，
+      抬到右下金币 / 开始战斗之上。
+  11) 卡片包 ConstrainedBox
+      maxHeight 52% 屏高（180~460）
+      + SingleChildScrollView，
+      3 件装备小屏也不顶出屏幕。
+
+  三、链路与兼容
+  12) 版本 7.29.0（pubspec 7.29.0+1），
+      四份文档同步版本号与构建号示例。
+  13) 100 张立绘、40 海克斯、36 城邦、
+      选中态闭环、在线更新与原生安装通道沿用。
 
 ★ 第五十八轮清单（备战席可收拢 / 立绘主角化）
   零、布局键与状态
@@ -1741,7 +1794,7 @@
   · 逻辑、数值、存档格式一律未动
 
 五、版本与签名
-  versionName 7.28.0（pubspec 7.28.0+1，云构建与 APK 内一致）
+  versionName 7.29.0（pubspec 7.29.0+1，云构建与 APK 内一致）
   versionCode 取构建号，逐次严格递增
   固定证书 SHA-256
   4C:2F:60:51:52:CF:87:83:A5:E3:5D:C5:79:AF:A3:E6:6E:31:EC:67:F2:56:D5:0A:2E:06:31:03:34:C3:5E:22
