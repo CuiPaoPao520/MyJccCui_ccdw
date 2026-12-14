@@ -1,11 +1,45 @@
 # 铲铲大王：小崔自制版
 
 横屏自走棋 × 植物防线玩法的 Android 单机项目，独立构建仓库。
-当前版本 **v7.33.0** ｜ Flutter 3.24.5 ｜ 单文件 Dart（`lib/main.dart`，约 3.2 万行）｜ 无后端、无第三方包。
+当前版本 **v7.34.0** ｜ Flutter 3.24.5 ｜ 单文件 Dart（`lib/main.dart`，约 3.2 万行）｜ 无后端、无第三方包。
 
 > **拿到仓库链接想复现？直接看 [`复现文档.md`](复现文档.md)，四种路径一步步照做即可。**
 
-## 本轮新增（v7.33.0 · 拖动出售收敛 / 地图边独立垃圾桶）
+## 本轮新增（v7.34.0 · 覆盖安装不再清数据 / 持久化真源重构）
+
+### 根因（链路完整）
+全部 11 个 JSON 都写在 `Directory.systemTemp.path`，这在 Android 上是
+**应用私有 cache 目录**。覆盖安装 / 系统清理缓存会清掉它，于是段位、
+阳光币、个人资料、图鉴、成就、庭院天赋、棋盘缩放、布局偏好、体验设置、
+教程状态、暮光关卡进度全部归零。
+
+对局存档虽然额外冗余写了一份到 `files`，但大厅的
+`peekLawnSaveLabel()` **只读 cache**；cache 一没就不显示「继续上局」，
+玩家只能开新局，而 `initState` 的 `clearLawnSavesNow()` 加上后续
+`_saveNow` 又会把 files 里仅存的旧备份覆盖成默认状态 —— 这就是
+「每次覆盖安装数据都被覆盖掉」的完整链路。
+
+### 修复
+- 新增统一持久化层：`lawnPrimaryDir()` 取应用私有
+  `/data/user/0/<pkg>/files`（兼容 `/data/data/...`），`lawnDataPaths()`
+  去重给出主 files → 备用 files → 旧 cache；`lawnReadText()` 以 files
+  为真源，files 缺失但 cache 有则**读到即迁移**，空文件视为无效并回退冗余；
+  `lawnWriteText()` 写 files 主路径 + 冗余，并采用 **`.tmp` → rename 原子替换**，
+  避免覆盖安装 / 进程被杀留下半截 JSON。
+- 11 个 load/save 全部改走统一层；`_saveFiles()`、`_saveNow()`、
+  `clearLawnSavesNow()`、`peekLawnSaveLabel()` 同步收敛，
+  清档只删对局临时存档，绝不碰局外永久数据。
+- `migrateLawnDataOnce()` 放在 `main()` 里 `ensureInitialized()` 之后、
+  `runApp()` 之前，把旧版 cache 里的 11 份数据一次性搬到 files，
+  **在任何默认状态写盘之前完成**，防止升级首帧先覆盖旧数据。
+- `_loadSaveSync()` 的坏档清理改为只删非主路径冗余，主档留给下次写入覆盖。
+- 大厅「我的 → 数据存档」新增自检入口：显示真源目录、
+  `N/11 份已落盘` 与逐文件状态，覆盖安装后一眼能确认数据还在。
+
+数值、羁绊、牌库、存档 JSON 结构（`kSaveVersion = 6`）零改动，
+旧档可直接续玩，无需手动备份。
+
+## 上轮新增（v7.33.0 · 拖动出售收敛 / 地图边独立垃圾桶）
 
 **根因**：旧版把 `DragTarget` 出售热区用 `_sellDropZone` 同时包在
 金币胶囊、金币存款圆、商店抽屉、整条商店栏、工具按钮等 6 个位置，
