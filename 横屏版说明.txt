@@ -1,7 +1,8 @@
-《铲铲大王:小崔自制版》v7.31.0 · 第六十一轮（长按详情持续显示 +0.1.0）
-主题：指针会话 / 按住无超时 / 松开淡出余晖
+《铲铲大王:小崔自制版》v7.32.0 · 第六十二轮（3 条核心更新 + 2 条关键优化 +0.1.0）
+主题：暮光 6 关 / 阵容助手 / 回合路线 / 轻量存档 / 对象硬上限
 
 ★ 版本
+  v7.31.0 → v7.32.0（审视后 3+2 深度打磨，+0.1.0）。
   v7.30.0 → v7.31.0（长按详情重构与面板打磨，+0.1.0）。
   v7.29.0 → v7.30.0（体验设置与反馈总线，+0.1.0）。
   v7.28.0 → v7.29.0（收拢态拖放与浮层避让，+0.1.0）。
@@ -81,6 +82,84 @@
   大厅 / 段位 / 战绩 / 庭院天赋 / 成就殿堂 / 图鉴 / 兑换码 /
   无尽 / 每日挑战 / 动态天气 / 旅行商人 / 奥恩神器 /
   城邦 16 选 3 / 海克斯 / 联机对战，一律不改。
+
+★ 第六十二轮清单（3 条核心更新 + 2 条关键优化）
+  零、更新一：暮光之战 6 关章节
+   0) TrialStageSpec 定义每关
+      gold / sun / level / seconds /
+      elite / reward / color / fixed / items。
+   1) kTrialStages 6 关递进：
+      60s→50s、12→20 只精英、
+      首通 120→300 阳光币。
+   2) TrialProgress 独立文件
+      lawn_trial_progress.json
+      记 cleared 与 bestStage；
+      clearTrialStage 首通全额并解锁、
+      重玩发 15%。
+   3) GamePage 加 trialStage 参数，
+      _enter 透传，大厅 _trialCard
+      改 _showTrialStageDialog 选关浮层，
+      未通前一关则锁定。
+   4) _setupTrial 按关卡构建阵容 /
+      装备 / 限时；_waveTotal 取 elite；
+      _rollZombieKind 后期关卡
+      少路障多首领。
+   5) trialStage 进对局存档与恢复，
+      顶栏进度条按关卡秒数；
+      修正原无效名 '坚果' 与
+      giantbelt / glove / vest
+      → 坚果墙 / sword / spatula / pan。
+
+  一、更新二：本局阵容助手
+   6) _buildCompanionOverlay 复用
+      _bookCount / _bookThresholds /
+      _bookTier / specTraits /
+      _poolRemaining。
+   7) 算当前株数、下一档、差几株、
+      牌库剩余、商店里能推进的卡，
+      按档位与差值排序取前 6。
+   8) 棱彩档 _prismFrameColor() 描边；
+      推荐卡胶囊点一下直接
+      _onShopCardTap 并关闭浮层。
+   9) 快捷条加「阵容」入口，
+      顶部显示人口 / 金币 / 等级 /
+      棱彩羁绊数。
+
+  二、更新三：回合路线预告
+  10) waveRouteKind / waveRouteNote /
+      waveRouteColor 单一真源：
+      X-4 选秀、X-7 野怪、
+      海克斯 2/5/8/11/14、BOSS 波。
+  11) 顶栏回合胶囊加
+      「下波 x-y · 类型」小字，
+      点胶囊或「路线」看未来 6 波。
+  12) _roundKindText 改走同一真源，
+      窄条与路线卡口径一致。
+
+  三、优化一：轻量存档指纹
+  13) _fingerprint 从
+      jsonEncode(_coreSnapshot())
+      改线性 StringBuffer 摘要：
+      覆盖同批标量、列表与每株
+      植物 / 僵尸 / 备战席关键字段，
+      零 Map 分配、零递归编码。
+  14) _saveNow 只回写一次轻量指纹，
+      _lastFingerprint = '' 的
+      强制落盘机制照旧。
+
+  四、优化二：对象硬上限
+  15) 新增 fxBulletCap 60/110/160、
+      fxBurstCap 10/16/22、
+      fxOrbCap 6/9/12、fxSunCap 2/3。
+  16) _tick 每帧裁剪 _bullets 与
+      _boardEquipOrbs；爆发上限、
+      法球上限、天空阳光生成上限
+      全部联动画质档。
+  17) 版本 7.32.0（pubspec 7.32.0+1），
+      四份文档同步版本号与构建号示例。
+  18) 长按详情、三档画质、反馈总线、
+      100 张立绘、40 海克斯、36 城邦、
+      在线更新与原生安装通道沿用。
 
 ★ 第六十一轮清单（长按详情持续显示）
   零、根因
@@ -1915,7 +1994,7 @@
   · 逻辑、数值、存档格式一律未动
 
 五、版本与签名
-  versionName 7.31.0（pubspec 7.31.0+1，云构建与 APK 内一致）
+  versionName 7.32.0（pubspec 7.32.0+1，云构建与 APK 内一致）
   versionCode 取构建号，逐次严格递增
   固定证书 SHA-256
   4C:2F:60:51:52:CF:87:83:A5:E3:5D:C5:79:AF:A3:E6:6E:31:EC:67:F2:56:D5:0A:2E:06:31:03:34:C3:5E:22
