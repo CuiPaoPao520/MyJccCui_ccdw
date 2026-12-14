@@ -1,7 +1,8 @@
-《铲铲大王:小崔自制版》v7.30.0 · 第六十轮（体验设置 / 画质档位 / 反馈总线 +0.1.0）
-主题：三档画质 / 17 事件分级反馈 / 大厅与暂停双入口
+《铲铲大王:小崔自制版》v7.31.0 · 第六十一轮（长按详情持续显示 +0.1.0）
+主题：指针会话 / 按住无超时 / 松开淡出余晖
 
 ★ 版本
+  v7.30.0 → v7.31.0（长按详情重构与面板打磨，+0.1.0）。
   v7.29.0 → v7.30.0（体验设置与反馈总线，+0.1.0）。
   v7.28.0 → v7.29.0（收拢态拖放与浮层避让，+0.1.0）。
   v7.27.0 → v7.28.0（备战席收拢 + 立绘放大，+0.1.0）。
@@ -80,6 +81,67 @@
   大厅 / 段位 / 战绩 / 庭院天赋 / 成就殿堂 / 图鉴 / 兑换码 /
   无尽 / 每日挑战 / 动态天气 / 旅行商人 / 奥恩神器 /
   城邦 16 选 3 / 海克斯 / 联机对战，一律不改。
+
+★ 第六十一轮清单（长按详情持续显示）
+  零、根因
+   0) 原 6 处 _inspectWrap 各自持有
+      Listener(onPointerDown/up/cancel)，
+      onPointerCancel 会被详情浮层自身
+      setState 重建 / 手势竞技场误发。
+   1) 场上植物内层
+      GestureDetector.onLongPress 约 500ms
+      必然调 _endInspectHold() 抢成选中菜单，
+      详情 260ms 才出现 → 只剩 240ms。
+   2) 症状：长按闪一下就消失，
+      截屏要连截好几次。
+
+  一、指针会话
+   3) 新增 _inspectPointer /
+      _inspectHoldActive / _inspectLinger /
+      _inspectTapGuard 与
+      _inspectOverlayActive getter。
+   4) _beginInspectHold(int pointer, ...)
+      记录指纹，kInspectHoldMs = 420
+      起计时器，到点校验手指仍按着。
+   5) _inspectWrap 只留 onPointerDown，
+      唯一 up / cancel 出口移到
+      主 Stack 外层全局 Listener，
+      child 重建打断不了指针路由。
+   6) _endInspectHold({bool linger})
+      只在真松开 / 拖起 / 系统取消结束；
+      按住期间 _inspectVisible 恒 true，
+      无任何自动超时。
+   7) 松开置 kInspectLingerSec = 0.75，
+      AnimatedOpacity 平滑淡出，
+      _tick 每帧递减；
+      余晖中再点别处直接收干净不续杯。
+
+  二、抢占与误触
+   8) 删掉场上植物 onLongPress，
+      点一下 onTap 已能选中弹侧栏卡。
+   9) 拖拽出口统一 linger:false，
+      拖起立即收起不留余晖。
+  10) _inspectTapGuard 吃掉
+      长按松手后紧随的那一下 tap，
+      三个点击入口消费，
+      下次按下自动清标记。
+  11) 触发瞬间补 FeedbackKind.inspect
+      轻反馈（selectionClick）。
+
+  三、面板打磨
+  12) 底部改呼吸圆点 +
+      「按住查看中 · 松开手指关闭」，
+      余晖时「已松开 · 详情收起中」。
+  13) 详情卡 74% 屏高限高 +
+      SingleChildScrollView，
+      低分辨率横屏也看得到最后一行。
+  14) 选中卡 / 装备详情互斥
+      改读 _inspectOverlayActive，
+      余晖期间不叠浮层。
+  15) 版本 7.31.0（pubspec 7.31.0+1），
+      四份文档同步版本号与构建号示例。
+  16) 三档画质、反馈总线、100 张立绘、
+      40 海克斯、36 城邦、在线更新沿用。
 
 ★ 第六十轮清单（体验设置 / 画质档位 / 反馈总线）
   零、偏好与全局镜像
@@ -1853,7 +1915,7 @@
   · 逻辑、数值、存档格式一律未动
 
 五、版本与签名
-  versionName 7.30.0（pubspec 7.30.0+1，云构建与 APK 内一致）
+  versionName 7.31.0（pubspec 7.31.0+1，云构建与 APK 内一致）
   versionCode 取构建号，逐次严格递增
   固定证书 SHA-256
   4C:2F:60:51:52:CF:87:83:A5:E3:5D:C5:79:AF:A3:E6:6E:31:EC:67:F2:56:D5:0A:2E:06:31:03:34:C3:5E:22
