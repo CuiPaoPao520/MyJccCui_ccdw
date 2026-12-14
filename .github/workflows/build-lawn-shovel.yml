@@ -80,7 +80,7 @@ jobs:
           (
             set -e
             echo "=== 0. 构建参数（版本与签名的唯一真源） ==="
-            BUILD_NAME="7.24.0"
+            BUILD_NAME="7.25.0"
             # 独立仓库的 run_number 从 1 起，加基数保证高于旧仓库最后一次
             # 构建号（56），手机可直接覆盖安装；之后仍每次递增。
             BUILD_NUMBER="$((GITHUB_RUN_NUMBER + 1000))"
@@ -155,6 +155,90 @@ jobs:
           print('权限检查完成，新增', add.count('uses-permission'), '条')
           PYPERM
           grep -n "uses-permission" android/app/src/main/AndroidManifest.xml || true
+
+
+          echo "=== 4a2. 在线更新：FileProvider + 安装通道 ==="
+          python3 - <<'PYUPDATE'
+          import os, re
+          mf = 'android/app/src/main/AndroidManifest.xml'
+          t = open(mf, encoding='utf-8').read()
+          if 'android.permission.REQUEST_INSTALL_PACKAGES' not in t:
+              k = t.index('<application')
+              t = t[:k] + '    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>\n' + t[k:]
+          if 'androidx.core.content.FileProvider' not in t:
+              provider = ('        <provider\n'
+                          '            android:name="androidx.core.content.FileProvider"\n'
+                          '            android:authorities="com.example.lawnshovel.lawn_shovel_defense.fileprovider"\n'
+                          '            android:exported="false"\n'
+                          '            android:grantUriPermissions="true">\n'
+                          '            <meta-data\n'
+                          '                android:name="android.support.FILE_PROVIDER_PATHS"\n'
+                          '                android:resource="@xml/file_paths" />\n'
+                          '        </provider>\n')
+              k = t.rindex('</application>')
+              t = t[:k] + provider + t[k:]
+          open(mf, 'w', encoding='utf-8').write(t)
+          os.makedirs('android/app/src/main/res/xml', exist_ok=True)
+          open('android/app/src/main/res/xml/file_paths.xml', 'w', encoding='utf-8').write(
+              '<?xml version="1.0" encoding="utf-8"?>\n'
+              '<paths xmlns:android="http://schemas.android.com/apk/res/android">\n'
+              '    <cache-path name="cache" path="." />\n'
+              '    <files-path name="files" path="." />\n'
+              '    <root-path name="root" path="." />\n'
+              '</paths>\n')
+          kt = 'android/app/src/main/kotlin/com/example/lawnshovel/lawn_shovel_defense/MainActivity.kt'
+          os.makedirs(os.path.dirname(kt), exist_ok=True)
+          # 老版模板可能生成 Java 入口，与下面的 Kotlin 入口会重复类，先移除
+          java_main = 'android/app/src/main/java/com/example/lawnshovel/lawn_shovel_defense/MainActivity.java'
+          if os.path.isfile(java_main):
+              os.remove(java_main)
+              print('已移除模板 Java 入口')
+          open(kt, 'w', encoding='utf-8').write('''package com.example.lawnshovel.lawn_shovel_defense
+
+          import android.content.Intent
+          import androidx.core.content.FileProvider
+          import io.flutter.embedding.android.FlutterActivity
+          import io.flutter.embedding.engine.FlutterEngine
+          import io.flutter.plugin.common.MethodChannel
+          import java.io.File
+
+          class MainActivity: FlutterActivity() {
+              override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
+                  super.configureFlutterEngine(flutterEngine)
+                  MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "lawn_update")
+            .setMethodCallHandler { call, result ->
+                if (call.method == "installApk") {
+                    val path = call.argument<String>("path") ?: ""
+                    try {
+                        val file = File(path)
+                        val uri = FileProvider.getUriForFile(
+                            this, packageName + ".fileprovider", file)
+                        val intent = Intent(Intent.ACTION_VIEW)
+                        intent.setDataAndType(uri, "application/vnd.android.package-archive")
+                        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                        startActivity(intent)
+                        result.success(true)
+                    } catch (e: Exception) {
+                        result.error("INSTALL_FAILED", e.toString(), null)
+                    }
+                } else {
+                    result.notImplemented()
+                }
+            }
+              }
+          }
+          ''')
+          gradle = 'android/app/build.gradle'
+          g = open(gradle, encoding='utf-8').read()
+          if 'androidx.core:core-ktx' not in g:
+              g += ("\ndependencies {\n"
+                    "    implementation 'androidx.core:core-ktx:1.13.1'\n"
+                    "}\n")
+              open(gradle, 'w', encoding='utf-8').write(g)
+          print('安装通道注入完成')
+          PYUPDATE
+          grep -n "REQUEST_INSTALL_PACKAGES\|FileProvider" android/app/src/main/AndroidManifest.xml || true
 
             echo "=== 4b. 替换启动图标（灭霸自拍梗图，五种密度）==="
             if [ -d icons ]; then
