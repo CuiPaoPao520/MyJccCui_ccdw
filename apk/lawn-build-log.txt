@@ -1,7 +1,7 @@
 === 0. 构建参数（版本与签名的唯一真源） ===
-versionName=7.19.0  versionCode=1034  sign=4C2F605152CF
+versionName=7.20.0  versionCode=1035  sign=4C2F605152CF
 === 1. 读取项目包（走接口，避开 CDN 缓存） ===
-读取 lawn-project.zip 1898213 字节
+读取 lawn-project.zip 2095590 字节
 Archive:  lawn-project.zip
   inflating: src/lib/main.dart       
   inflating: src/pubspec.yaml        
@@ -19,7 +19,9 @@ Archive:  lawn-project.zip
   inflating: src/icons/ic_launcher_xxxhdpi.png  
   inflating: src/assets/plants/ancient_tree.png  
   inflating: src/assets/plants/arcane_mage.png  
+  inflating: src/assets/plants/astral_mage.png  
   inflating: src/assets/plants/bard_shroom.png  
+  inflating: src/assets/plants/big_puff.png  
   inflating: src/assets/plants/burst_grape.png  
   inflating: src/assets/plants/cactus.png  
   inflating: src/assets/plants/cannon.png  
@@ -29,16 +31,21 @@ Archive:  lawn-project.zip
   inflating: src/assets/plants/chomper.png  
   inflating: src/assets/plants/clover.png  
   inflating: src/assets/plants/coinshroom.png  
+  inflating: src/assets/plants/daisy.png  
   inflating: src/assets/plants/dew_flower.png  
+  inflating: src/assets/plants/dew_shroom.png  
   inflating: src/assets/plants/doom.png  
   inflating: src/assets/plants/double_bounty.png  
+  inflating: src/assets/plants/dragonscale_tree.png  
   inflating: src/assets/plants/fire_bloom.png  
   inflating: src/assets/plants/flame_shroom.png  
   inflating: src/assets/plants/fortune_bean.png  
   inflating: src/assets/plants/frost_cabbage.png  
   inflating: src/assets/plants/frost_guard.png  
   inflating: src/assets/plants/frost_wallnut.png  
+  inflating: src/assets/plants/garlic.png  
   inflating: src/assets/plants/gatling.png  
+  inflating: src/assets/plants/gloom_ring.png  
   inflating: src/assets/plants/gloomshroom.png  
   inflating: src/assets/plants/gold_bounty.png  
   inflating: src/assets/plants/gold_sun.png  
@@ -53,6 +60,7 @@ Archive:  lawn-project.zip
   inflating: src/assets/plants/moneybag.png  
   inflating: src/assets/plants/moss_wallnut.png  
   inflating: src/assets/plants/pea.png  
+  inflating: src/assets/plants/pea_sprout.png  
   inflating: src/assets/plants/plantern.png  
   inflating: src/assets/plants/prism.png  
   inflating: src/assets/plants/puffshroom.png  
@@ -65,6 +73,7 @@ Archive:  lawn-project.zip
   inflating: src/assets/plants/spore_king.png  
   inflating: src/assets/plants/starfruit.png  
   inflating: src/assets/plants/starlight_shroom.png  
+  inflating: src/assets/plants/startrail_pult.png  
   inflating: src/assets/plants/sun_shroom.png  
   inflating: src/assets/plants/sunflower.png  
   inflating: src/assets/plants/tallnut.png  
@@ -72,18 +81,19 @@ Archive:  lawn-project.zip
   inflating: src/assets/plants/thunder_flower.png  
   inflating: src/assets/plants/thunder_grass.png  
   inflating: src/assets/plants/thunder_wallnut.png  
+  inflating: src/assets/plants/tiny_wallnut.png  
   inflating: src/assets/plants/torch.png  
   inflating: src/assets/plants/ultimate_pea.png  
   inflating: src/assets/plants/volt_cactus.png  
   inflating: src/assets/plants/wallnut.png  
   inflating: src/assets/plants/wintermelon.png  
-total 120
-drwxr-xr-x 3 runner runner  4096 Dec 14 01:03 assets
-drwxr-xr-x 2 runner runner  4096 Dec 14 01:03 icons
-drwxr-xr-x 2 runner runner  4096 Dec 14 01:03 lib
+total 124
+drwxr-xr-x 3 runner runner  4096 Dec 14 02:02 assets
+drwxr-xr-x 2 runner runner  4096 Dec 14 02:02 icons
+drwxr-xr-x 2 runner runner  4096 Dec 14 02:02 lib
 -rwxrwxrwx 1 runner runner   336 Dec 14  2026 pubspec.yaml
 -rwxrwxrwx 1 runner runner 13647 Dec 12 07:30 兑换码.html
--rwxrwxrwx 1 runner runner 89532 Dec 14  2026 横屏版说明.txt
+-rwxrwxrwx 1 runner runner 91539 Dec 14  2026 横屏版说明.txt
 === 2. 准备固定签名密钥 ===
 读取 signing/keystore.base64.txt 3656 字节
 密钥来源：仓库签名文件（自测用，勿用于正式分发）
@@ -114,7 +124,7 @@ OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sha
 Downloading Linux x64 Dart SDK from Flutter engine a18df97ca57a249df5d8d68cd0820600223ce262...
   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
                                  Dload  Upload  Total   Spent   Left   Speed
-  0      0   0      0   0      0      0      0                              0 55 203.5M  55 113.1M   0      0 113.1M      0   00:01           00:01 113.1M100 203.5M 100 203.5M   0      0 140.4M      0   00:01   00:01         113.1M100 203.5M 100 203.5M   0      0 140.4M      0   00:01   00:01         113.1M100 203.5M 100 203.5M   0      0 140.4M      0   00:01   00:01         113.1M
+  0      0   0      0   0      0      0      0                              0  7 203.5M   7 14.85M   0      0 14.81M      0   00:13   00:01   00:12 14.82M 13 203.5M  13 28.35M   0      0 14.16M      0   00:14   00:02   00:12 14.16M 20 203.5M  20 42.57M   0      0 14.15M      0   00:14   00:03   00:11 14.16M 28 203.5M  28 58.60M   0      0 14.62M      0   00:13   00:04   00:09 14.62M 35 203.5M  35 72.42M   0      0 14.46M      0   00:14   00:05   00:09 14.46M 42 203.5M  42 86.54M   0      0 14.40M      0   00:14   00:06   00:08 14.32M 49 203.5M  49 100.7M   0      0 14.37M      0   00:14   00:07   00:07 14.46M 56 203.5M  56 114.5M   0      0 14.30M      0   00:14   00:08   00:06 14.39M 61 203.5M  61 125.1M   0      0 13.89M      0   00:14   00:09   00:05 13.31M 68 203.5M  68 139.7M   0      0 13.95M      0   00:14   00:10   00:04 13.44M 73 203.5M  73 150.2M   0      0 13.63M      0   00:14   00:11   00:03 12.70M 80 203.5M  80 164.1M   0      0 13.65M      0   00:14   00:12   00:02 12.64M 86 203.5M  86 176.6M   0      0 13.56M      0   00:15   00:13   00:02 12.37M 93 203.5M  93 190.1M   0      0 13.55M      0   00:15   00:14   00:01 12.94M100 203.5M 100 203.5M   0      0 13.69M      0   00:14   00:14         12.94M100 203.5M 100 203.5M   0      0 13.69M      0   00:14   00:14         12.94M100 203.5M 100 203.5M   0      0 13.69M      0   00:14   00:14         12.94M
 Building flutter tool...
 Resolving dependencies...
 Downloading packages...
@@ -253,14 +263,14 @@ Tools • Dart 3.5.4 • DevTools 2.37.3
   ║ 'flutter config --no-cli-animations'.                                      ║
   ╚════════════════════════════════════════════════════════════════════════════╝
 
-Downloading Material fonts...                                      274ms
-Downloading Gradle Wrapper...                                       33ms
-Downloading package sky_engine...                                  207ms
-Downloading package flutter_gpu...                                  46ms
-Downloading flutter_patched_sdk tools...                           305ms
-Downloading flutter_patched_sdk_product tools...                   260ms
-Downloading linux-x64 tools...                                   1,104ms
-Downloading linux-x64/font-subset tools...                         170ms
+Downloading Material fonts...                                      233ms
+Downloading Gradle Wrapper...                                       13ms
+Downloading package sky_engine...                                   80ms
+Downloading package flutter_gpu...                                  23ms
+Downloading flutter_patched_sdk tools...                           203ms
+Downloading flutter_patched_sdk_product tools...                   138ms
+Downloading linux-x64 tools...                                     953ms
+Downloading linux-x64/font-subset tools...                         113ms
 Recreating project ....
   README.md (created)
   test/widget_test.dart (created)
@@ -1241,12 +1251,12 @@ Downloading packages...
 Got dependencies!
 22 packages have newer versions incompatible with dependency constraints.
 Try `flutter pub outdated` for more information.
-Downloading android-arm-profile/linux-x64 tools...                 348ms
-Downloading android-arm-release/linux-x64 tools...                 266ms
-Downloading android-arm64-profile/linux-x64 tools...               215ms
-Downloading android-arm64-release/linux-x64 tools...               169ms
-Downloading android-x64-profile/linux-x64 tools...                 176ms
-Downloading android-x64-release/linux-x64 tools...                 233ms
+Downloading android-arm-profile/linux-x64 tools...                 284ms
+Downloading android-arm-release/linux-x64 tools...                 155ms
+Downloading android-arm64-profile/linux-x64 tools...               167ms
+Downloading android-arm64-release/linux-x64 tools...               141ms
+Downloading android-x64-profile/linux-x64 tools...                 138ms
+Downloading android-x64-release/linux-x64 tools...                 130ms
 
 Running Gradle task 'assembleRelease'...                        
 Warning: SDK processing. This version only understands SDK XML versions up to 3 but an SDK XML file of version 4 was encountered. This can happen if you use versions of Android Studio and the command-line tools that were released at different times.
@@ -1258,12 +1268,12 @@ Installing Android SDK Build-Tools 33.0.1 in /usr/local/lib/android/sdk/build-to
 "Install Android SDK Build-Tools 33.0.1 v.33.0.1" complete.
 "Install Android SDK Build-Tools 33.0.1 v.33.0.1" finished.
 Font asset "MaterialIcons-Regular.otf" was tree-shaken, reducing it from 1645184 to 1780 bytes (99.9% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
-Running Gradle task 'assembleRelease'...                          164.3s
-✓ Built build/app/outputs/flutter-apk/app-release.apk (24.1MB)
--rw-r--r-- 1 runner runner 23M Dec 14 01:07 src/build/app/outputs/flutter-apk/app-release.apk
+Running Gradle task 'assembleRelease'...                          161.1s
+✓ Built build/app/outputs/flutter-apk/app-release.apk (24.3MB)
+-rw-r--r-- 1 runner runner 24M Dec 14 02:06 src/build/app/outputs/flutter-apk/app-release.apk
 === 6. 剥离调试签名并用固定密钥重新签名 ===
 build-tools: /usr/local/lib/android/sdk/build-tools/37.0.0
-剥离完成：保留 202 个条目，移除 3 个签名文件
+剥离完成：保留 212 个条目，移除 3 个签名文件
 === 7. 双重校验：签名指纹 + 版本号 ===
 Verifies
 Verified using v1 scheme (JAR signing): true
@@ -1313,7 +1323,7 @@ WARNING: META-INF/kotlinx_coroutines_android.version not protected by signature.
 WARNING: META-INF/kotlinx_coroutines_core.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
 WARNING: META-INF/services/c1.b0 not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
 WARNING: META-INF/services/h1.v not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
-package: name='com.example.lawnshovel.lawn_shovel_defense' versionCode='1034' versionName='7.19.0' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'
+package: name='com.example.lawnshovel.lawn_shovel_defense' versionCode='1035' versionName='7.20.0' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'
 实际证书指纹: 4C2F605152CF8783A5E35DC579AFA3E66E31EC67F256D50A2E06310334C35E22
 预期证书指纹: 4C2F605152CF8783A5E35DC579AFA3E66E31EC67F256D50A2E06310334C35E22
 版本与签名校验全部通过
@@ -1321,16 +1331,16 @@ package: name='com.example.lawnshovel.lawn_shovel_defense' versionCode='1034' ve
 <stdin>:17: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
 《草坪铲铲：植物防线》版本与签名信息
 ================================
-应用版本 versionName : 7.19.0
-构建号   versionCode : 1034（每次构建递增，保证可覆盖升级）
+应用版本 versionName : 7.20.0
+构建号   versionCode : 1035（每次构建递增，保证可覆盖升级）
 签名证书 SHA-256     : 4C:2F:60:51:52:CF:87:83:A5:E3:5D:C5:79:AF:A3:E6:6E:31:EC:67:F2:56:D5:0A:2E:06:31:03:34:C3:5E:22
 签名主体             : CN=Lawn Shovel Defense, OU=Self Test, O=Yuanbao, C=CN
 签名密钥             : 固定密钥，后续所有构建一致
 v1 签名              : 通过
 v2 签名              : 通过
 v3 签名              : 通过
-构建任务             : https://github.com/CuiPaoPao520/MyJccCui_ccdw/actions/runs/49189131250
-构建时间             : 2026-12-14 01:07:19 UTC
+构建任务             : https://github.com/CuiPaoPao520/MyJccCui_ccdw/actions/runs/49195690043
+构建时间             : 2026-12-14 02:06:17 UTC
 
 说明：本密钥用于自测分发，保证手机上可直接覆盖安装。
       公开仓库中的私钥不具安全性，切勿用于应用商店上架。
