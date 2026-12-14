@@ -38,9 +38,11 @@ jobs:
                  'User-Agent': 'lawn-builder', 'Content-Type': 'application/json'}
           def read_text(path, out):
               u = 'https://api.github.com/repos/%s/contents/%s?ref=main' % (repo, urllib.parse.quote(path))
-              r = urllib.request.Request(u, headers=hdr)
-              d = json.load(urllib.request.urlopen(r, timeout=90))
-              raw = base64.b64decode(d['content'])
+              # 用 raw 媒体类型直接取原始字节：项目包随立绘增多会超过
+              # contents API 的 1MB base64 字段上限，raw 读取不受该限制。
+              h = dict(hdr); h['Accept'] = 'application/vnd.github.raw'
+              r = urllib.request.Request(u, headers=h)
+              raw = urllib.request.urlopen(r, timeout=120).read()
               open(out, 'wb').write(raw)
               print('读取', path, len(raw), '字节', flush=True)
           def upload(src, name):
@@ -78,7 +80,7 @@ jobs:
           (
             set -e
             echo "=== 0. 构建参数（版本与签名的唯一真源） ==="
-            BUILD_NAME="7.14.0"
+            BUILD_NAME="7.15.0"
             # 独立仓库的 run_number 从 1 起，加基数保证高于旧仓库最后一次
             # 构建号（56），手机可直接覆盖安装；之后仍每次递增。
             BUILD_NUMBER="$((GITHUB_RUN_NUMBER + 1000))"
