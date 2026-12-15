@@ -1,11 +1,38 @@
 # 铲铲大王：小崔自制版
 
 横屏自走棋 × 植物防线玩法的 Android 单机项目，独立构建仓库。
-当前版本 **v7.39.0** ｜ Flutter 3.24.5 ｜ 单文件 Dart（`lib/main.dart`，约 3.2 万行）｜ 无后端、无第三方包。
+当前版本 **v7.40.0** ｜ Flutter 3.24.5 ｜ 单文件 Dart（`lib/main.dart`，约 3.2 万行）｜ 无后端、无第三方包。
 
 > **拿到仓库链接想复现？直接看 [`复现文档.md`](复现文档.md)，四种路径一步步照做即可。**
 
-## 本轮新增（v7.39.0 · 进场零阻塞根治 + 设备识别自适应）
+## 本轮新增（v7.40.0 · 根路由重构：彻底绕开 Navigator 转场）
+
+连续多轮修生命周期、Timer、看门狗、立绘解码都没解决，说明**卡点不在
+GamePage 内部**。用户描述始终是「点对局后卡在大厅、点不了任何操作」——
+这是大厅与入场页在 `MaterialPageRoute` 转场期间同屏参与布局/绘制，
+叠加大厅每 500ms 全量 `setState` 与 UDP 发现回调抢帧，转场动画与
+`ModalBarrier` 互相等待，整棵 Navigator 停摆。
+
+**重构（不再 push 路由）**
+1. 新增全局根路由 `kRootRoute` + `kRootIsGame` + 对局参数镜像，
+   `enterGame()` / `exitGameToLobby()` 直接递增信号。
+2. `LawnShovelApp` 改监听 `kRootRoute`：`MaterialApp` 换 key，
+   `home` 在 `LobbyPage` 与 `GamePage` 之间**直接切换**。
+   没有路由栈、没有转场动画、没有 ModalBarrier，两页永不同屏。
+3. 大厅 `_enter` 从 `async await Navigator.push` 改成同步入口：
+   点击当场给「正在进入…」反馈，16ms 后切根，让手势 up 与按压动画
+   先完整结算；防连点锁带 1.5 秒超时，异常有兜底提示。
+4. 所有回大厅路径（结束确认 / 兜底页 / 错误页 / 教程跳转）
+   统一走 `exitGameToLobby()`，不再 `pop` 或 `kAppRestart` 重建。
+5. 联机页 500ms 刷新改签名比对（`gLanUiSig`），稳定态不再全量重建
+   大厅整棵树；教程、联机对战等轻量页仍用原有 Navigator.push。
+6. 复用已有 `kAppRestart` 之外的全部运行层成果：设备识别自适应、
+   立绘延后分批、拦截层可穿透、独立逃生看门狗、不挂 Timer、
+   真实时间戳开场、帧信号重绘、存档 files 真源。
+
+玩法数值、羁绊、牌库、存档结构零改动。
+
+## 上轮新增（v7.39.0 · 进场零阻塞根治 + 设备识别自适应）
 
 前几轮都在调生命周期/Timer/看门狗，但**真因一直没碰到**：进场首帧回调里
 `loadPlantArtImages` 立刻连解 100 张 PNG，`instantiateImageCodec` /
