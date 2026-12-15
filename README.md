@@ -1,11 +1,60 @@
 # 铲铲大王：小崔自制版
 
 横屏自走棋 × 植物防线玩法的 Android 单机项目，独立构建仓库。
-当前版本 **v7.44.0** ｜ Flutter 3.24.5 ｜ 单文件 Dart（`lib/main.dart`，约 3.2 万行）｜ 无后端、无第三方包。
+当前版本 **v7.45.0** ｜ Flutter 3.24.5 ｜ 单文件 Dart（`lib/main.dart`，约 3.2 万行）｜ 无后端、无第三方包。
 
 > **拿到仓库链接想复现？直接看 [`复现文档.md`](复现文档.md)，四种路径一步步照做即可。**
 
-## 本轮新增（v7.44.0 · 卡点终定位：模态弹窗 + 独立逃生器）
+## 本轮（v7.45.0）：回归式根治，撤销 7.35 之后全部绕过层
+
+**用户指出 7.34 还能正常玩、7.34 之后才出现卡死**，并要求根治而非绕道。
+按这个锚点从 GitHub 历史取回 `0cbee2e31a`（7.34）与 `1a01c0c22c`
+（7.35）的 `lib/main.dart` 做函数级 diff，定位到真因：
+
+> 7.35「优化①」把 `_tick` 末尾的 `if (mounted) setState(() {});`
+> 换成 `kFrameTick.value++` + `_panelSignature()` 签名比对，
+> 签名不变就整页不重建。7.34 每 100ms 无条件重建整棵树，
+> 手势识别器、弹窗 RenderObject、命中测试每帧都与状态对齐；
+> 门控之后浮层保留旧 RenderObject，`Draggable` 的
+> `MultiDragGestureRecognizer` 一旦占住手势竞技场就没有下一帧
+> 来纠正，表现为「弹窗卡死、点哪都没反应」。7.36~7.44 又层层叠加
+> 后台挂起、看门狗、启动静默、分帧壳、精简界面、模态逃生器，
+> 全是在绕这个机制，且把城邦三选一从拖拽改成了点击按钮。
+
+**本轮做法（不是再加一层，而是整段撤销）**
+1. `_tick` 与 `initState` / `dispose` / `didChangeAppLifecycleState` /
+   `build` / `_enter` / `_leaveToLobby` / `_finishIntro` / `_skipIntro`
+   等 20 个函数**逐字恢复 7.34 基线**：单一 100ms Timer、
+   每跳 `setState`、开场动画由 `_introTimer -= rawDt` 推进、
+   城邦未选时 `return` 冻结、`Navigator.push/pop` 进场回大厅。
+2. 撤销 7.35 优化①全套：`kFrameTick`、`rbPanel()`、
+   3 处 `repaint: kFrameTick`、`super.repaint`、`_panelSignature()`、
+   `_panelSig` 门控；阵容助手缓存改回按需重算。
+3. 删除 7.36~7.44 所有绕过层：`_isBackground` / `_loopSuspended` /
+   `_suspendLoop` / `_startLoop` / `_startWatchdog` /
+   `_startEnterWatchdog` / `_tickHeartbeat` / `_tickInner` /
+   `_bootStepOnce` / `_startBoot` / `_buildBootSplash` /
+   `_initGameState` / `_visualStage` 渐进挂载 / `_bootQuiet` 静默期 /
+   `_buildVisualStrip` / `_liteMode` 精简界面 / `_buildLiteGame` /
+   `_liteBtn` / 模态逃生器全套 / `_buildModalEscapeBar` 红条 /
+   `kRootRoute` 根路由 / 设备守护与主循环节流。
+4. 城邦三选一恢复 7.34 原玩法：`Draggable` 卡片、拖拽到
+   「拖到此处选择城邦」落点、点卡片也能选、弹窗 opaque 拦截、
+   重抽与跳过按钮、Stack 层级顺序全部还原。
+5. `LawnShovelApp` 恢复 `kAppRestart` + `home: LobbyPage()`；
+   兜底页返回大厅恢复 `kAppRestart.value++`。
+
+**完整保留**：7.35~7.44 的全部玩法与内容增量 —— 12 条经典羁绊、
+38 条羁绊书、三冠冕重做、无限金币、84 植物 + 16 僵尸全立绘、
+40 海克斯、36 城邦、6 关暮光之战、阵容助手、回合路线预告、
+地图边垃圾桶、装备详情与拆卸器、长按查看、双指缩放、
+收拢展开、新手教程与百科、files 持久化、大厅在线更新、
+体验设置三档画质、设备识别与运行方案展示、联机链路独立。
+
+**校验结论**：7.35 之后引入的 53 个绕过符号残留数为 0；
+Dart 括号与画布栈成对；基线函数引用的 194 个成员全部存在。
+
+## 上轮新增（v7.44.0 · 卡点终定位：模态弹窗 + 独立逃生器）
 
 这张截图把真凶钉死了：**完整 UI 其实完全渲染得出来**（背景顶栏、羁绊栏、
 装备栏、备战、右侧战况、开始战斗按钮都在），卡住的是覆盖其上的
