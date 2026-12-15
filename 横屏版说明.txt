@@ -1,7 +1,8 @@
-《铲铲大王:小崔自制版》v7.37.0 · 第六十七轮（点排位卡死修复 +0.1.0）
-主题：生命周期回归 / 全屏浮层逃生 / 主循环看门狗
+《铲铲大王:小崔自制版》v7.38.0 · 第六十八轮（点排位卡死深度根治 +0.1.0）
+主题：不挂 Timer / 真实时间戳开场 / 首帧后启动
 
 ★ 版本
+  v7.37.0 → v7.38.0（点排位卡死深度根治，+0.1.0）。
   v7.36.0 → v7.37.0（点排位卡死修复，+0.1.0）。
   v7.35.0 → v7.36.0（运行层设备保护与流畅度，+0.1.0）。
   v7.34.0 → v7.35.0（两条核心优化与羁绊扩充，+0.1.0）。
@@ -87,6 +88,93 @@
   大厅 / 段位 / 战绩 / 庭院天赋 / 成就殿堂 / 图鉴 / 兑换码 /
   无尽 / 每日挑战 / 动态天气 / 旅行商人 / 奥恩神器 /
   城邦 16 选 3 / 海克斯 / 联机对战，一律不改。
+
+★ 第六十八轮清单（点排位卡死深度根治）
+  零、根因复盘
+   0) 上一版 paused / detached
+      仍 cancel 主循环，
+      看门狗又被 _background
+      屏蔽；一次无配对 resumed
+      的 paused 即永久停摆。
+   1) 开场动画层 opaque
+      吞掉全部点击；
+      大厅 _entering 只在
+      push 成功后复位，
+      一次异常就锁死所有入口。
+
+  一、生命周期根治
+   2) paused / detached 只
+      写盘并置 _background，
+      不再 _suspendLoop。
+   3) 新增 _isBackground：
+      事件标志 ∪ 引擎
+      lifecycleState 的
+      paused / detached；
+      inactive 一律视为前台。
+   4) _tickInner 开头命中
+      后台即更新心跳并 return，
+      Timer 始终存活，
+      前台恢复无需重建。
+
+  二、首帧优先
+   5) initState 拆
+      _initGameState 并整体
+      try/catch；异常也保证
+      界面可交互。
+   6) _startLoop / _startWatchdog /
+      立绘解码 / 首次心跳
+      全部移入
+      addPostFrameCallback。
+   7) 路由转场与绘制先完成，
+      重活不挤首帧。
+
+  三、真实时间戳开场
+   8) 新增 _introEndsAtMs，
+      _tickHeartbeat 每次按
+      DateTime.now 结算
+      _introTimer。
+   9) 到点自动 _finishIntro，
+      主循环或看门狗任意一次
+      心跳必定收起动画层。
+  10) 看门狗改 _isBackground
+      判断，漏心跳 >1500ms
+      直接 _startLoop 重建。
+  11) 开场超时与城邦空选项
+      仍自动兜底。
+
+  四、入口与弹窗兜底
+  12) _enter 加 finally /
+      4 秒超时 / catch toast，
+      不再永久锁死大厅。
+  13) push 前让出一帧结算
+      手势 up，并给
+      「正在进入…」即时反馈。
+  14) 城邦卡 onTap 包
+      try/catch，异常
+      _skipCity 进游戏。
+  15) _finishIntro / _skipIntro /
+      _chooseCity / _skipCity
+      自愈改 _startLoop。
+
+  五、进场压力打磨
+  16) 面板签名 _introTimer
+      降到 4 档/秒。
+  17) _visualsIdle 去掉
+      _introTimer <= 0，
+      进场期帧信号 5fps。
+  18) 首帧整页重建次数减半，
+      保留设备守护、按档解码、
+      内存压力回调与后台省电。
+  19) 全部改动只碰运行层，
+      玩法数值 / 羁绊 / 牌库 /
+      存档结构零改动。
+  20) 版本 7.38.0（pubspec 7.38.0+1），
+      四份文档同步版本号与构建号示例。
+  21) files 真源、帧信号重绘、
+      三档画质、反馈总线、
+      100 张立绘、40 海克斯、36 城邦、
+      38 条羁绊、三冠冕彩蛋、
+      在线更新与原生安装通道沿用。
 
 ★ 第六十七轮清单（点排位卡死修复）
   零、根因
@@ -2347,7 +2435,7 @@
   · 逻辑、数值、存档格式一律未动
 
 五、版本与签名
-  versionName 7.37.0（pubspec 7.37.0+1，云构建与 APK 内一致）
+  versionName 7.38.0（pubspec 7.38.0+1，云构建与 APK 内一致）
   versionCode 取构建号，逐次严格递增
   固定证书 SHA-256
   4C:2F:60:51:52:CF:87:83:A5:E3:5D:C5:79:AF:A3:E6:6E:31:EC:67:F2:56:D5:0A:2E:06:31:03:34:C3:5E:22
