@@ -80,7 +80,7 @@ jobs:
           (
             set -e
             echo "=== 0. 构建参数（版本与签名的唯一真源） ==="
-            BUILD_NAME="7.38.0"
+            BUILD_NAME="7.39.0"
             # 独立仓库的 run_number 从 1 起，加基数保证高于旧仓库最后一次
             # 构建号（56），手机可直接覆盖安装；之后仍每次递增。
             BUILD_NUMBER="$((GITHUB_RUN_NUMBER + 1000))"
@@ -221,6 +221,22 @@ jobs:
                         result.success(true)
                     } catch (e: Exception) {
                         result.error("INSTALL_FAILED", e.toString(), null)
+                    }
+                } else if (call.method == "deviceInfo") {
+                    try {
+                        val am = getSystemService(android.content.Context.ACTIVITY_SERVICE)
+                                as android.app.ActivityManager
+                        val mi = android.app.ActivityManager.MemoryInfo()
+                        am.getMemoryInfo(mi)
+                        val map = HashMap<String, Any>()
+                        map["model"] = android.os.Build.MODEL
+                        map["brand"] = android.os.Build.BRAND
+                        map["api"] = android.os.Build.VERSION.SDK_INT
+                        map["cores"] = Runtime.getRuntime().availableProcessors()
+                        map["memMb"] = (mi.totalMem / (1024L * 1024L)).toInt()
+                        result.success(map)
+                    } catch (e: Exception) {
+                        result.error("DEVICE_FAILED", e.toString(), null)
                     }
                 } else {
                     result.notImplemented()
