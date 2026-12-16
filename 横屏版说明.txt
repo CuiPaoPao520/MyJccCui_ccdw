@@ -182,8 +182,8 @@
       Timeout 8s /
       idleTimeout
       20s /
-      maxConnections
-      PerServer 4 /
+      静态连接
+      上限 4 /
       autoUncompress
       false。
   15) 版本信息读取
