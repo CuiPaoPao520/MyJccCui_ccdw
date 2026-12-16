@@ -31,7 +31,7 @@ secondary rate limit），`Future.wait` 并发下载，每片从不同的最优�
 重试或中断后无需再下 25MB。
 
 **④ 连接与体验**
-`connectionTimeout` 8s / `idleTimeout` 20s / `maxConnectionsPerServer = 4` /
+`connectionTimeout` 8s / `idleTimeout` 20s / `静态 maxConnectionsPerServer 上限 4` /
 `autoUncompress = false`；版本信息读取加 8s 超时并自动回退 raw 源。
 下载界面实时显示已下 / 总 MB、百分比、**瞬时速度**与**预计剩余秒数**，
 以及当前最优线路名；标题改「检查更新 · 智能加速」，设置行副标题
