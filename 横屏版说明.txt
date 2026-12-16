@@ -182,8 +182,7 @@
       Timeout 8s /
       idleTimeout
       20s /
-      静态连接
-      上限 4 /
+      连接超时 8s /
       autoUncompress
       false。
   15) 版本信息读取
