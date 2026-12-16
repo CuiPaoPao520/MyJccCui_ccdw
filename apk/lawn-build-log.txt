@@ -1,7 +1,7 @@
 === 0. 构建参数（版本与签名的唯一真源） ===
-versionName=7.60.0  versionCode=1080  sign=4C2F605152CF
+versionName=7.60.0  versionCode=1081  sign=4C2F605152CF
 === 1. 读取项目包（走接口，避开 CDN 缓存） ===
-读取 lawn-project.zip 3000487 字节
+读取 lawn-project.zip 3000513 字节
 Archive:  lawn-project.zip
   inflating: src/lib/main.dart       
   inflating: src/pubspec.yaml        
@@ -119,12 +119,12 @@ Archive:  lawn-project.zip
   inflating: src/assets/zombies/zb_warlord.png  
   inflating: src/assets/ui/portal.png  
 total 228
-drwxr-xr-x 5 runner runner   4096 Dec 16 07:24 assets
-drwxr-xr-x 2 runner runner   4096 Dec 16 07:24 icons
-drwxr-xr-x 2 runner runner   4096 Dec 16 07:24 lib
+drwxr-xr-x 5 runner runner   4096 Dec 16 07:29 assets
+drwxr-xr-x 2 runner runner   4096 Dec 16 07:29 icons
+drwxr-xr-x 2 runner runner   4096 Dec 16 07:29 lib
 -rwxrwxrwx 1 runner runner    375 Dec 16  2026 pubspec.yaml
 -rwxrwxrwx 1 runner runner  13647 Dec 12 07:30 兑换码.html
--rwxrwxrwx 1 runner runner 197298 Dec 16  2026 横屏版说明.txt
+-rwxrwxrwx 1 runner runner 197293 Dec 16  2026 横屏版说明.txt
 === 2. 准备固定签名密钥 ===
 读取 signing/keystore.base64.txt 3656 字节
 密钥来源：仓库签名文件（自测用，勿用于正式分发）
@@ -155,7 +155,7 @@ OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sha
 Downloading Linux x64 Dart SDK from Flutter engine a18df97ca57a249df5d8d68cd0820600223ce262...
   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
                                  Dload  Upload  Total   Spent   Left   Speed
-  0      0   0      0   0      0      0      0                              0 33 203.5M  33 68.10M   0      0 62.26M      0   00:03   00:01   00:02 62.31M 87 203.5M  87 178.0M   0      0 84.99M      0   00:02   00:02         85.04M100 203.5M 100 203.5M   0      0 87.47M      0   00:02   00:02         85.04M100 203.5M 100 203.5M   0      0 87.46M      0   00:02   00:02         85.04M100 203.5M 100 203.5M   0      0 87.46M      0   00:02   00:02         85.04M
+  0      0   0      0   0      0      0      0                              0 57 203.5M  57 117.0M   0      0 117.1M      0   00:01           00:01 117.0M100 203.5M 100 203.5M   0      0 151.6M      0   00:01   00:01         117.0M100 203.5M 100 203.5M   0      0 151.6M      0   00:01   00:01         117.0M100 203.5M 100 203.5M   0      0 151.6M      0   00:01   00:01         117.0M
 Building flutter tool...
 Resolving dependencies...
 Downloading packages...
@@ -294,14 +294,14 @@ Tools • Dart 3.5.4 • DevTools 2.37.3
   ║ 'flutter config --no-cli-animations'.                                      ║
   ╚════════════════════════════════════════════════════════════════════════════╝
 
-Downloading Material fonts...                                      254ms
-Downloading Gradle Wrapper...                                        8ms
-Downloading package sky_engine...                                  217ms
-Downloading package flutter_gpu...                                  47ms
-Downloading flutter_patched_sdk tools...                           280ms
-Downloading flutter_patched_sdk_product tools...                   260ms
-Downloading linux-x64 tools...                                   1,052ms
-Downloading linux-x64/font-subset tools...                         178ms
+Downloading Material fonts...                                      216ms
+Downloading Gradle Wrapper...                                       16ms
+Downloading package sky_engine...                                  179ms
+Downloading package flutter_gpu...                                  77ms
+Downloading flutter_patched_sdk tools...                           207ms
+Downloading flutter_patched_sdk_product tools...                   187ms
+Downloading linux-x64 tools...                                     780ms
+Downloading linux-x64/font-subset tools...                         133ms
 Recreating project ....
   README.md (created)
   test/widget_test.dart (created)
@@ -1286,12 +1286,12 @@ Downloading packages...
 Got dependencies!
 22 packages have newer versions incompatible with dependency constraints.
 Try `flutter pub outdated` for more information.
-Downloading android-arm-profile/linux-x64 tools...                 329ms
-Downloading android-arm-release/linux-x64 tools...                 258ms
-Downloading android-arm64-profile/linux-x64 tools...               207ms
-Downloading android-arm64-release/linux-x64 tools...               164ms
-Downloading android-x64-profile/linux-x64 tools...                 161ms
-Downloading android-x64-release/linux-x64 tools...                 245ms
+Downloading android-arm-profile/linux-x64 tools...                 313ms
+Downloading android-arm-release/linux-x64 tools...                 199ms
+Downloading android-arm64-profile/linux-x64 tools...               157ms
+Downloading android-arm64-release/linux-x64 tools...               177ms
+Downloading android-x64-profile/linux-x64 tools...                 179ms
+Downloading android-x64-release/linux-x64 tools...                 163ms
 
 Running Gradle task 'assembleRelease'...                        
 Warning: SDK processing. This version only understands SDK XML versions up to 3 but an SDK XML file of version 4 was encountered. This can happen if you use versions of Android Studio and the command-line tools that were released at different times.
@@ -1302,11 +1302,9 @@ Preparing "Install Android SDK Build-Tools 33.0.1 v.33.0.1".
 Installing Android SDK Build-Tools 33.0.1 in /usr/local/lib/android/sdk/build-tools/33.0.1
 "Install Android SDK Build-Tools 33.0.1 v.33.0.1" complete.
 "Install Android SDK Build-Tools 33.0.1 v.33.0.1" finished.
-lib/main.dart:8286:9: Error: The setter 'maxConnectionsPerServer' isn't defined for the class 'HttpClient'.
- - 'HttpClient' is from 'dart:_http'.
-Try correcting the name to the name of an existing setter, or defining a setter or field named 'maxConnectionsPerServer'.
-      ..maxConnectionsPerServer = 4
-        ^^^^^^^^^^^^^^^^^^^^^^^
+lib/main.dart:8284:16: Error: Setter not found: 'maxConnectionsPerServer'.
+    HttpClient.maxConnectionsPerServer = 4;
+               ^^^^^^^^^^^^^^^^^^^^^^^
 Target kernel_snapshot_program failed: Exception
 
 
@@ -1322,6 +1320,6 @@ Execution failed for task ':app:compileFlutterBuildRelease'.
 > Run with --scan to get full insights.
 > Get more help at https://help.gradle.org.
 
-BUILD FAILED in 1m 37s
-Running Gradle task 'assembleRelease'...                           98.5s
+BUILD FAILED in 1m 33s
+Running Gradle task 'assembleRelease'...                           93.9s
 Gradle task assembleRelease failed with exit code 1
