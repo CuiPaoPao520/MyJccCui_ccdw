@@ -80,7 +80,7 @@ jobs:
           (
             set -e
             echo "=== 0. 构建参数（版本与签名的唯一真源） ==="
-            BUILD_NAME="7.58.0"
+            BUILD_NAME="7.59.0"
             # 独立仓库的 run_number 从 1 起，加基数保证高于旧仓库最后一次
             # 构建号（56），手机可直接覆盖安装；之后仍每次递增。
             BUILD_NUMBER="$((GITHUB_RUN_NUMBER + 1000))"
