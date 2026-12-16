@@ -1,11 +1,52 @@
 # 铲铲大王：小崔自制版
 
 横屏自走棋 × 植物防线玩法的 Android 单机项目，独立构建仓库。
-当前版本 **v7.67.0** ｜ Flutter 3.24.5 ｜ 单文件 Dart（`lib/main.dart`，约 3.2 万行）｜ 无后端、无第三方包。
+当前版本 **v7.68.0** ｜ Flutter 3.24.5 ｜ 单文件 Dart（`lib/main.dart`，约 3.2 万行）｜ 无后端、无第三方包。
 
 > **拿到仓库链接想复现？直接看 [`复现文档.md`](复现文档.md)，四种路径一步步照做即可。**
 
-## 本轮（v7.67.0）：UI 设计语言统一 + 状态条整组一体化 + 材质精修
+## 本轮（v7.68.0）：面板级玻璃材质 + 容器令牌 + 胶囊波次点统一
+
+上轮把棋盘内的材质收成 `UiKit`，本轮把**容器层**也收进来：顶栏、商店栏、
+概率条、情报栏、胶囊、波次点原先各写一份渐变色号，现在统一由一组容器令牌
+与一个 `UiPanel` 组件驱动，整屏材质语言闭环。
+
+**① UiKit 扩到 20 项容器令牌**
+新增 `hudTop/hudBottom`、`shopTop/shopBottom`、`panelEdge`、`chipEdge`、
+`grain`、`waveDot[]`、`panelHi`。配套 5 个顶层渐变真源：
+`uiHudGradient()` / `uiShopGradient()` / `uiInsetGradient()` /
+`uiChipGradient(Color c)` / `uiWaveDotGradient()`，
+HUD、商店、概率条、胶囊、波次点不再手写色号。
+
+**② 新材质贴片 `ui_panel_grain.png`**
+透明 RGBA 96×96 可无缝平铺：极淡斜向丝线 + 周期微点阵（强度烘焙在 alpha 里）。
+接入原有按画质档降采样、延后分批解码管线（`__uigrain__1`），
+`disposeArtImages` 一并延迟安全释放；UI 材质贴片覆盖率改为 N/3。
+
+**③ UiPanel 统一玻璃面板（核心）**
+新组件把「渐变 + 柔投影 + 一次描边 + 可平铺细纹 + 顶部高光带 + 左上折角」
+收成一处；`ClipRRect` 保证纹理与高光不越界，`Positioned.fill` 保持原布局不变。
+纹理用 `ImageShader` 的 `TileMode.repeated` 平铺（单位矩阵由 `Float64List`
+构造，不引入 vector_math 依赖），缺贴片时整层静默跳过。
+接入 5 处：顶栏收拢条、顶栏展开条（去掉内层 `Stack` + 旧 `topSheen`）、
+商店收拢条、商店展开栏、概率条；情报栏渐变也统一到 `uiShopGradient()`。
+
+**④ 胶囊与波次点精修**
+- 资源胶囊 / 阶段徽章统一 `uiChipGradient`，边框用 `UiKit.chipEdge`
+- 阶段徽章不再让底色随呼吸忽明忽暗，呼吸只走光晕与描边，更耐看
+- 血量 / 速度 / 存档胶囊统一细边 + 档位色微光晕
+- 波次点填充用 `uiWaveDotGradient()`，空点改 `UiKit.slot` 内凹色 +
+  `UiKit.spine` 细边，与装备空槽同源
+
+**⑤ 材质图例扩到 6 项**
+两行 3 列，新增「面板玻璃」「内凹胶囊」两格，预览由 `_UiMaterialPainter`
+用同一组常量绘制；版本卡新增「统一玻璃面板」「胶囊与波次点」两行，
+「UI 设计令牌」显示 20 项。
+
+**回归**：Dart 括号与 Canvas save/restore 平衡（20/20）、clip 成对；
+贴片逐张验 RGBA / 尺寸 / 无缝平铺；前几轮能力全保留，云端构建流程零改动。
+
+## 上轮（v7.67.0）：UI 设计语言统一 + 状态条整组一体化 + 材质精修
 
 前三轮把星级与血条打磨到位后，本轮把**散落的材质硬编码收成一套设计语言**，
 再把棋盘状态条从「4 行各自悬浮」收成「一块连续面板」，并让卡片、按钮、
