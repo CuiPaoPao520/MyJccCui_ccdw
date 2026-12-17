@@ -1,11 +1,70 @@
 # 铲铲大王：小崔自制版
 
 横屏自走棋 × 植物防线玩法的 Android 单机项目，独立构建仓库。
-当前版本 **v7.78.0** ｜ Flutter 3.24.5 ｜ 单文件 Dart（`lib/main.dart`，约 3.2 万行）｜ 无后端、无第三方包。
+当前版本 **v7.79.0** ｜ Flutter 3.24.5 ｜ 单文件 Dart（`lib/main.dart`，约 3.2 万行）｜ 无后端、无第三方包。
 
 > **拿到仓库链接想复现？直接看 [`复现文档.md`](复现文档.md)，四种路径一步步照做即可。**
 
-## 本轮（v7.78.0）：棋子详情增加定位显示（金铲铲同款复刻）
+## 本轮（v7.79.0）：根治「排位续玩变匹配」——对局身份存档唯一真源
+
+**问题复现**：排位模式开局 → 切后台 / 被系统回收 → 重进回大厅 →
+点「继续上局 / 继续对局」→ 模式徽章、僵尸强度、段位结算、战绩全部
+退化成匹配模式。
+
+**根因（完整链路，不是表象）**
+旧版临时存档 `_coreSnapshot()` 只写局内状态（波次 / 金币 / 植物 /
+僵尸 …），**完全不写开局身份**（模式 / 难度 / 城邦开关 / 场景 /
+试炼关卡）。GamePage 全部结算与展示又直接读构造参数 `widget.mode` /
+`widget.difficulty` / `widget.scene`，而大厅「继续上局」按钮写死
+`_enter(GameMode.casual, 1.0, true, resume: true)`。于是恢复时
+「存档里没有身份 + 大厅猜了一个 casual + 游戏页照单全收」三处叠加，
+排位局被整局改写成匹配：1.35× 强度变 1.00×、排位每波 +2 刷怪消失、
+`applyRankResult` 不再结算胜点、战绩写成「匹配模式」、模式徽章变色。
+只在按钮处改成传 ranked 属于绕过——只要存档没有身份，任何新恢复入口
+（兜底页 / 重启 / 未来新按钮）都会再犯。
+
+**根治：把「本局身份」变成存档字段，且游戏页只认存档恢复出的实例字段**
+
+**① 顶层单一真源**
+新增 `LawnSaveIdentity` 与 `peekLawnSaveIdentity()`，按 `_loadSaveSync`
+同一口径（files 冗余里取 `ts` 最新且 `v == kSaveVersion`）解析存档
+`'sess'` 字段：`[modeIndex, difficulty, allowCity, sceneIndex, trialStage]`。
+带 `hasSession` 标记区分新旧档；索引越界 / 难度越界一律安全兜底。
+`kSaveVersion` **保持 6 不变**，旧档仍可读，不因升级丢续玩进度。
+
+**② 存档写入 / 恢复**
+`_coreSnapshot()` 增 `'sess'`；`_applySnapshot()` 在**恢复一切局内状态
+之前**先覆盖身份；`_fingerprint()` 纳入五项身份，异常改动能触发落盘。
+切后台 paused / inactive / detached 的 `force` 落盘自动带上身份。
+
+**③ GamePage 内部消灭第二条真源**
+新增 `late` 实例字段 `_sessionMode / _sessionDifficulty /
+_sessionAllowCity / _sessionScene / _sessionTrialStage`：
+`initState` 开头由构造参数初始化（仅此一次），续玩由 `_applySnapshot`
+立刻用存档覆盖。此后 **26 处 `widget.mode`、3 处 `widget.difficulty`、
+3 处 `widget.allowCity`、1 处 `widget.scene`、3 处 `widget.trialStage`
+全部改走 `_session*`**，覆盖刷怪数、僵尸血量/啃食/移速、城邦种子、
+每日固定种子、经典/无尽判定、通关奖励、通关判定、段位胜点结算、
+战绩 `finishMatchRecord`、模式徽章、开场动画、版本卡、试炼关卡。
+`widget.resumeSave` 仅保留「是否续玩」的意图判定。
+
+**④ 大厅恢复链路**
+`_resumeCard` 改为 `_resumeSavedRun()`：先 `peekLawnSaveIdentity()`，
+存档失效则提示重选；`_enter(..., resume: true)` 再从同一份身份取
+模式 / 难度 / 城邦开关 / 场景 / 关卡，不再写死任何值。
+`peekLawnSaveLabel()` 显示「排位模式 · 第 N 波」；恢复卡副标题显示
+「按原『排位模式』接回 · 强度 1.35× · 段位与胜负规则不变」。
+版本卡新增「对局身份」「身份来源」两行，真机可直接核验恢复来源。
+
+**⑤ 兼容与回归**
+旧档无 `sess` → `hasSession=false` → 不臆测模式、标签只显示波次，
+恢复卡明确写「旧版存档未记录对局身份，按匹配模式接回」；
+大厅与游戏页两条读取路径复刻同一编解码，模拟验证
+ranked/trial/custom/daily 四类身份往返一致。
+Dart 括号与 Canvas save/restore 26/26 平衡；前几轮神器 / 定位 /
+爆率表 / 合成三分 / 潘多拉全保留；云端构建流程零改动；四份文档同步。
+
+## 上轮（v7.78.0）：棋子详情增加定位显示（金铲铲同款复刻）
 
 参照金铲铲手游 15.1「角色定位更新」口径：队内定位决定弈子的站位与
 获取法力值的方式，伤害类型另分物理 / 魔法 / 混伤；近战弈子攻击距离
