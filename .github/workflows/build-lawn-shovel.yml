@@ -80,7 +80,7 @@ jobs:
           (
             set -e
             echo "=== 0. 构建参数（版本与签名的唯一真源） ==="
-            BUILD_NAME="7.89.0"
+            BUILD_NAME="7.90.0"
             # 独立仓库的 run_number 从 1 起，加基数保证高于旧仓库最后一次
             # 构建号（56），手机可直接覆盖安装；之后仍每次递增。
             BUILD_NUMBER="$((GITHUB_RUN_NUMBER + 1000))"
@@ -203,6 +203,9 @@ jobs:
           import java.io.File
 
           class MainActivity: FlutterActivity() {
+              private var pendingPick: MethodChannel.Result? = null
+              companion object { const val REQ_PICK_IMAGE = 1001 }
+
               override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
                   super.configureFlutterEngine(flutterEngine)
                   MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "lawn_update")
@@ -221,6 +224,17 @@ jobs:
                         result.success(true)
                     } catch (e: Exception) {
                         result.error("INSTALL_FAILED", e.toString(), null)
+                    }
+                } else if (call.method == "pickImage") {
+                    try {
+                        val intent = Intent(Intent.ACTION_OPEN_DOCUMENT)
+                        intent.addCategory(Intent.CATEGORY_OPENABLE)
+                        intent.type = "image/*"
+                        pendingPick = result
+                        startActivityForResult(intent, REQ_PICK_IMAGE)
+                    } catch (e: Exception) {
+                        pendingPick = null
+                        result.error("PICK_FAILED", e.toString(), null)
                     }
                 } else if (call.method == "deviceInfo") {
                     try {
@@ -242,6 +256,33 @@ jobs:
                     result.notImplemented()
                 }
             }
+              }
+
+              override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+                  super.onActivityResult(requestCode, resultCode, data)
+                  if (requestCode != REQ_PICK_IMAGE) return
+                  val r = pendingPick ?: return
+                  pendingPick = null
+                  if (resultCode != android.app.Activity.RESULT_OK || data?.data == null) {
+                      r.success(null)
+                      return
+                  }
+                  try {
+                      val uri = data.data!!
+                      try {
+                          contentResolver.takePersistableUriPermission(
+                              uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                      } catch (e: Exception) { }
+                      val dir = File(cacheDir, "avatar")
+                      dir.mkdirs()
+                      val out = File(dir, "custom_avatar.img")
+                      contentResolver.openInputStream(uri)?.use { input ->
+                          out.outputStream().use { o -> input.copyTo(o, 64 * 1024) }
+                      }
+                      r.success(out.absolutePath)
+                  } catch (e: Exception) {
+                      r.error("PICK_FAILED", e.toString(), null)
+                  }
               }
           }
           ''')
