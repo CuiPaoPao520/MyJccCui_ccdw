@@ -1,15 +1,15 @@
 《草坪铲铲：植物防线》版本与签名信息
 ================================
-应用版本 versionName : 8.3.0
-构建号   versionCode : 1131（每次构建递增，保证可覆盖升级）
+应用版本 versionName : 8.4.0
+构建号   versionCode : 1132（每次构建递增，保证可覆盖升级）
 签名证书 SHA-256     : 4C:2F:60:51:52:CF:87:83:A5:E3:5D:C5:79:AF:A3:E6:6E:31:EC:67:F2:56:D5:0A:2E:06:31:03:34:C3:5E:22
 签名主体             : CN=Lawn Shovel Defense, OU=Self Test, O=Yuanbao, C=CN
 签名密钥             : 固定密钥，后续所有构建一致
 v1 签名              : 通过
 v2 签名              : 通过
 v3 签名              : 通过
-构建任务             : https://github.com/CuiPaoPao520/MyJccCui_ccdw/actions/runs/50455864581
-构建时间             : 2026-12-19 06:47:20 UTC
+构建任务             : https://github.com/CuiPaoPao520/MyJccCui_ccdw/actions/runs/50459485807
+构建时间             : 2026-12-19 07:27:26 UTC
 高速直链             : https://github.com/CuiPaoPao520/MyJccCui_ccdw/raw/main/apk/%E8%8D%89%E5%9D%AA%E9%93%B2%E9%93%B2-%E6%A4%8D%E7%89%A9%E9%98%B2%E7%BA%BF.apk
 
 说明：本密钥用于自测分发，保证手机上可直接覆盖安装。
