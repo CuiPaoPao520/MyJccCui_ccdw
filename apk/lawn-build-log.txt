@@ -1,7 +1,7 @@
 === 0. 构建参数（版本与签名的唯一真源） ===
-versionName=7.99.0  versionCode=1126  sign=4C2F605152CF
+versionName=8.0.0  versionCode=1127  sign=4C2F605152CF
 === 1. 读取项目包（走接口，避开 CDN 缓存） ===
-读取 lawn-project.zip 4181719 字节
+读取 lawn-project.zip 4187423 字节
 Archive:  lawn-project.zip
   inflating: src/lib/main.dart       
   inflating: src/pubspec.yaml        
@@ -147,13 +147,13 @@ Archive:  lawn-project.zip
   inflating: src/assets/ui/w_gold_cleaver.png  
   inflating: src/assets/ui/w_jaw_saw.png  
   inflating: src/assets/ui/w_spore_blade.png  
-total 344
-drwxr-xr-x 5 runner runner   4096 Dec 19 03:19 assets
-drwxr-xr-x 2 runner runner   4096 Dec 19 03:19 icons
-drwxr-xr-x 2 runner runner   4096 Dec 19 03:19 lib
--rwxrwxrwx 1 runner runner    375 Dec 19  2026 pubspec.yaml
+total 348
+drwxr-xr-x 5 runner runner   4096 Dec 19 04:36 assets
+drwxr-xr-x 2 runner runner   4096 Dec 19 04:36 icons
+drwxr-xr-x 2 runner runner   4096 Dec 19 04:36 lib
+-rwxrwxrwx 1 runner runner    374 Dec 19  2026 pubspec.yaml
 -rwxrwxrwx 1 runner runner  13647 Dec 12 07:30 兑换码.html
--rwxrwxrwx 1 runner runner 319175 Dec 19  2026 横屏版说明.txt
+-rwxrwxrwx 1 runner runner 322628 Dec 19  2026 横屏版说明.txt
 === 2. 准备固定签名密钥 ===
 读取 signing/keystore.base64.txt 3656 字节
 密钥来源：仓库签名文件（自测用，勿用于正式分发）
@@ -184,7 +184,7 @@ OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sha
 Downloading Linux x64 Dart SDK from Flutter engine a18df97ca57a249df5d8d68cd0820600223ce262...
   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
                                  Dload  Upload  Total   Spent   Left   Speed
-  0      0   0      0   0      0      0      0                              0100 203.5M 100 203.5M   0      0 242.9M      0                              0100 203.5M 100 203.5M   0      0 242.8M      0                              0100 203.5M 100 203.5M   0      0 242.8M      0                              0
+  0      0   0      0   0      0      0      0                              0 66 203.5M  66 135.6M   0      0 135.5M      0   00:01   00:01         135.6M100 203.5M 100 203.5M   0      0 141.1M      0   00:01   00:01         135.6M100 203.5M 100 203.5M   0      0 141.1M      0   00:01   00:01         135.6M100 203.5M 100 203.5M   0      0 141.0M      0   00:01   00:01         135.6M
 Building flutter tool...
 Resolving dependencies...
 Downloading packages...
@@ -323,14 +323,14 @@ Tools • Dart 3.5.4 • DevTools 2.37.3
   ║ 'flutter config --no-cli-animations'.                                      ║
   ╚════════════════════════════════════════════════════════════════════════════╝
 
-Downloading Material fonts...                                      288ms
+Downloading Material fonts...                                      269ms
 Downloading Gradle Wrapper...                                        8ms
-Downloading package sky_engine...                                  110ms
-Downloading package flutter_gpu...                                  29ms
-Downloading flutter_patched_sdk tools...                           222ms
-Downloading flutter_patched_sdk_product tools...                   197ms
-Downloading linux-x64 tools...                                   1,098ms
-Downloading linux-x64/font-subset tools...                         121ms
+Downloading package sky_engine...                                  137ms
+Downloading package flutter_gpu...                                  61ms
+Downloading flutter_patched_sdk tools...                           242ms
+Downloading flutter_patched_sdk_product tools...                   216ms
+Downloading linux-x64 tools...                                   1,313ms
+Downloading linux-x64/font-subset tools...                         136ms
 Recreating project ....
   README.md (created)
   test/widget_test.dart (created)
@@ -1315,12 +1315,12 @@ Downloading packages...
 Got dependencies!
 22 packages have newer versions incompatible with dependency constraints.
 Try `flutter pub outdated` for more information.
-Downloading android-arm-profile/linux-x64 tools...                 372ms
-Downloading android-arm-release/linux-x64 tools...                 258ms
-Downloading android-arm64-profile/linux-x64 tools...               230ms
-Downloading android-arm64-release/linux-x64 tools...               158ms
-Downloading android-x64-profile/linux-x64 tools...                 158ms
-Downloading android-x64-release/linux-x64 tools...                 234ms
+Downloading android-arm-profile/linux-x64 tools...                 337ms
+Downloading android-arm-release/linux-x64 tools...                 177ms
+Downloading android-arm64-profile/linux-x64 tools...               192ms
+Downloading android-arm64-release/linux-x64 tools...               164ms
+Downloading android-x64-profile/linux-x64 tools...                 163ms
+Downloading android-x64-release/linux-x64 tools...                 144ms
 
 Running Gradle task 'assembleRelease'...                        
 Warning: SDK processing. This version only understands SDK XML versions up to 3 but an SDK XML file of version 4 was encountered. This can happen if you use versions of Android Studio and the command-line tools that were released at different times.
@@ -1331,81 +1331,90 @@ Preparing "Install Android SDK Build-Tools 33.0.1 v.33.0.1".
 Installing Android SDK Build-Tools 33.0.1 in /usr/local/lib/android/sdk/build-tools/33.0.1
 "Install Android SDK Build-Tools 33.0.1 v.33.0.1" complete.
 "Install Android SDK Build-Tools 33.0.1 v.33.0.1" finished.
-Font asset "MaterialIcons-Regular.otf" was tree-shaken, reducing it from 1645184 to 2224 bytes (99.9% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
-Running Gradle task 'assembleRelease'...                          181.9s
-✓ Built build/app/outputs/flutter-apk/app-release.apk (27.6MB)
--rw-r--r-- 1 runner runner 27M Dec 19 03:23 src/build/app/outputs/flutter-apk/app-release.apk
-=== 6. 剥离调试签名并用固定密钥重新签名 ===
-build-tools: /usr/local/lib/android/sdk/build-tools/37.0.0
-剥离完成：保留 273 个条目，移除 3 个签名文件
-=== 7. 双重校验：签名指纹 + 版本号 ===
-Verifies
-Verified using v1 scheme (JAR signing): true
-Verified using v2 scheme (APK Signature Scheme v2): true
-Verified using v3 scheme (APK Signature Scheme v3): true
-Verified using v3.1 scheme (APK Signature Scheme v3.1): false
-Verified using v3.2 scheme (APK Signature Scheme v3.2): false
-Verified using v4 scheme (APK Signature Scheme v4): false
-Verified for SourceStamp: false
-Number of signers: 1
-V3.0 Signer: certificate DN: CN=Lawn Shovel Defense, OU=Self Test, O=Yuanbao, C=CN
-V3.0 Signer: certificate SHA-256 digest: 4c2f605152cf8783a5e35dc579afa3e66e31ec67f256d50a2e06310334c35e22
-V3.0 Signer: certificate SHA-1 digest: a119249f85762028366d6605d443b6dde1291d6a
-V3.0 Signer: certificate MD5 digest: 513cd580e7ebe1b93180cd6bc7fa7306
-V3.0 Signer: key algorithm: RSA
-V3.0 Signer: key size (bits): 2048
-V3.0 Signer: public key SHA-256 digest: 66cf2ccd3b38041847300c9811ba68afbac1b9a80754dbcb7f8d806c8a3d57ad
-V3.0 Signer: public key SHA-1 digest: ac5477be55dee4c40dedd9adf8821740a8fec057
-V3.0 Signer: public key MD5 digest: 7f95b9cbe6f150fe7c7bc9a8a685ba04
-WARNING: META-INF/com/android/build/gradle/app-metadata.properties not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
-WARNING: META-INF/androidx.activity_activity.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
-WARNING: META-INF/androidx.annotation_annotation-experimental.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
-WARNING: META-INF/androidx.arch.core_core-runtime.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
-WARNING: META-INF/androidx.core_core-ktx.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
-WARNING: META-INF/androidx.core_core.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
-WARNING: META-INF/androidx.customview_customview.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
-WARNING: META-INF/androidx.fragment_fragment.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
-WARNING: META-INF/androidx.interpolator_interpolator.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
-WARNING: META-INF/androidx.lifecycle_lifecycle-livedata-core-ktx.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
-WARNING: META-INF/androidx.lifecycle_lifecycle-livedata-core.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
-WARNING: META-INF/androidx.lifecycle_lifecycle-livedata.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
-WARNING: META-INF/androidx.lifecycle_lifecycle-process.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
-WARNING: META-INF/androidx.lifecycle_lifecycle-runtime.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
-WARNING: META-INF/androidx.lifecycle_lifecycle-viewmodel-savedstate.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
-WARNING: META-INF/androidx.lifecycle_lifecycle-viewmodel.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
-WARNING: META-INF/androidx.loader_loader.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
-WARNING: META-INF/androidx.profileinstaller_profileinstaller.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
-WARNING: META-INF/androidx.savedstate_savedstate.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
-WARNING: META-INF/androidx.startup_startup-runtime.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
-WARNING: META-INF/androidx.tracing_tracing.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
-WARNING: META-INF/androidx.versionedparcelable_versionedparcelable.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
-WARNING: META-INF/androidx.viewpager_viewpager.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
-WARNING: META-INF/androidx.window.extensions.core_core.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
-WARNING: META-INF/androidx.window_window-java.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
-WARNING: META-INF/androidx.window_window.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
-WARNING: META-INF/kotlinx_coroutines_android.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
-WARNING: META-INF/kotlinx_coroutines_core.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
-WARNING: META-INF/services/d1.b0 not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
-WARNING: META-INF/services/i1.v not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
-package: name='com.example.lawnshovel.lawn_shovel_defense' versionCode='1126' versionName='7.99.0' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'
-实际证书指纹: 4C2F605152CF8783A5E35DC579AFA3E66E31EC67F256D50A2E06310334C35E22
-预期证书指纹: 4C2F605152CF8783A5E35DC579AFA3E66E31EC67F256D50A2E06310334C35E22
-版本与签名校验全部通过
-=== 8. 生成版本与签名信息文件 ===
-<stdin>:17: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
-《草坪铲铲：植物防线》版本与签名信息
-================================
-应用版本 versionName : 7.99.0
-构建号   versionCode : 1126（每次构建递增，保证可覆盖升级）
-签名证书 SHA-256     : 4C:2F:60:51:52:CF:87:83:A5:E3:5D:C5:79:AF:A3:E6:6E:31:EC:67:F2:56:D5:0A:2E:06:31:03:34:C3:5E:22
-签名主体             : CN=Lawn Shovel Defense, OU=Self Test, O=Yuanbao, C=CN
-签名密钥             : 固定密钥，后续所有构建一致
-v1 签名              : 通过
-v2 签名              : 通过
-v3 签名              : 通过
-构建任务             : https://github.com/CuiPaoPao520/MyJccCui_ccdw/actions/runs/50436866195
-构建时间             : 2026-12-19 03:23:18 UTC
-高速直链             : https://github.com/CuiPaoPao520/MyJccCui_ccdw/raw/main/apk/%E8%8D%89%E5%9D%AA%E9%93%B2%E9%93%B2-%E6%A4%8D%E7%89%A9%E9%98%B2%E7%BA%BF.apk
+lib/main.dart:719:14: Error: 'kSwingIdleAngle' is already declared in this scope.
+const double kSwingIdleAngle = -0.35;  // 待机持刀角（首尾相接）
+             ^^^^^^^^^^^^^^^
+lib/main.dart:673:14: Context: Previous declaration of 'kSwingIdleAngle'.
+const double kSwingIdleAngle = -0.35;  // 待机持刀角（首尾相接）
+             ^^^^^^^^^^^^^^^
+lib/main.dart:720:14: Error: 'kSwingWindupEnd' is already declared in this scope.
+const double kSwingWindupEnd = 0.26;   // 蓄力幕结束
+             ^^^^^^^^^^^^^^^
+lib/main.dart:674:14: Context: Previous declaration of 'kSwingWindupEnd'.
+const double kSwingWindupEnd = 0.26;   // 蓄力幕结束
+             ^^^^^^^^^^^^^^^
+lib/main.dart:721:14: Error: 'kSwingStrikeEnd' is already declared in this scope.
+const double kSwingStrikeEnd = 0.58;   // 挥出幕结束
+             ^^^^^^^^^^^^^^^
+lib/main.dart:675:14: Context: Previous declaration of 'kSwingStrikeEnd'.
+const double kSwingStrikeEnd = 0.58;   // 挥出幕结束
+             ^^^^^^^^^^^^^^^
+lib/main.dart:722:14: Error: 'kSwingHitAt' is already declared in this scope.
+const double kSwingHitAt = 0.43;       // 打击点（火花 / 音画对齐）
+             ^^^^^^^^^^^
+lib/main.dart:676:14: Context: Previous declaration of 'kSwingHitAt'.
+const double kSwingHitAt = 0.43;       // 打击点（火花 / 音画对齐）
+             ^^^^^^^^^^^
+lib/main.dart:726:11: Error: Can't use 'kSwingWindupEnd' because it is declared more than once.
+  if (x < kSwingWindupEnd) {
+          ^
+lib/main.dart:728:26: Error: Can't use 'kSwingWindupEnd' because it is declared more than once.
+    final double q = x / kSwingWindupEnd;
+                         ^
+lib/main.dart:733:31: Error: Can't use 'kSwingIdleAngle' because it is declared more than once.
+            (kSwingArcStart - kSwingIdleAngle) * e - over,
+                              ^
+lib/main.dart:732:9: Error: Can't use 'kSwingIdleAngle' because it is declared more than once.
+        kSwingIdleAngle +
+        ^
+lib/main.dart:736:11: Error: Can't use 'kSwingStrikeEnd' because it is declared more than once.
+  if (x < kSwingStrikeEnd) {
+          ^
+lib/main.dart:738:27: Error: Can't use 'kSwingWindupEnd' because it is declared more than once.
+    final double q = (x - kSwingWindupEnd) /
+                          ^
+lib/main.dart:739:28: Error: Can't use 'kSwingWindupEnd' because it is declared more than once.
+        (kSwingStrikeEnd - kSwingWindupEnd);
+                           ^
+lib/main.dart:739:10: Error: Can't use 'kSwingStrikeEnd' because it is declared more than once.
+        (kSwingStrikeEnd - kSwingWindupEnd);
+         ^
+lib/main.dart:744:19: Error: Can't use 'kSwingHitAt' because it is declared more than once.
+            ((x - kSwingHitAt).abs() / 0.16).clamp(0.0, 1.0).toDouble())
+                  ^
+lib/main.dart:755:25: Error: Can't use 'kSwingStrikeEnd' because it is declared more than once.
+  final double q = (x - kSwingStrikeEnd) / (1.0 - kSwingStrikeEnd);
+                        ^
+lib/main.dart:755:51: Error: Can't use 'kSwingStrikeEnd' because it is declared more than once.
+  final double q = (x - kSwingStrikeEnd) / (1.0 - kSwingStrikeEnd);
+                                                  ^
+lib/main.dart:758:23: Error: Can't use 'kSwingIdleAngle' because it is declared more than once.
+      kSwingArcEnd + (kSwingIdleAngle - kSwingArcEnd) * e,
+                      ^
+lib/main.dart:54484:33: Error: Can't use 'kSwingStrikeEnd' because it is declared more than once.
+        final double from = t < kSwingStrikeEnd
+                                ^
+lib/main.dart:54485:15: Error: Can't use 'kSwingWindupEnd' because it is declared more than once.
+            ? kSwingWindupEnd
+              ^
+lib/main.dart:54486:24: Error: Can't use 'kSwingWindupEnd' because it is declared more than once.
+            : t - (t - kSwingWindupEnd) * 0.45;
+                       ^
+Target kernel_snapshot_program failed: Exception
 
-说明：本密钥用于自测分发，保证手机上可直接覆盖安装。
-      公开仓库中的私钥不具安全性，切勿用于应用商店上架。
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileFlutterBuildRelease'.
+> Process 'command '/home/runner/work/_temp/flutter/bin/flutter'' finished with non-zero exit value 1
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 1m 51s
+Running Gradle task 'assembleRelease'...                          112.4s
+Gradle task assembleRelease failed with exit code 1
