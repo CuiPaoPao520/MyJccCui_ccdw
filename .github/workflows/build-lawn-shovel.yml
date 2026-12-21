@@ -45,8 +45,9 @@ jobs:
               raw = urllib.request.urlopen(r, timeout=120).read()
               open(out, 'wb').write(raw)
               print('读取', path, len(raw), '字节', flush=True)
-          def upload(src, name):
-              base = 'https://api.github.com/repos/%s/contents/apk/%s' % (repo, urllib.parse.quote(name))
+          def upload_to(src, name, folder):
+              base = 'https://api.github.com/repos/%s/contents/%s/%s' % (
+                  repo, folder, urllib.parse.quote(name))
               def req(url, method='GET', body=None):
                   data = json.dumps(body).encode() if body is not None else None
                   r = urllib.request.Request(url, data=data, headers=hdr, method=method)
@@ -56,7 +57,7 @@ jobs:
                   except urllib.error.HTTPError as e:
                       try: return e.code, json.load(e)
                       except Exception: return e.code, {}
-              body = {'message': '自动构建产物: ' + name,
+              body = {'message': '自动构建产物: ' + folder + '/' + name,
                       'content': base64.b64encode(open(src, 'rb').read()).decode(),
                       'branch': 'main'}
               # 22MB APK 的 base64 上传偶发 5xx / 超时，带 sha 重取与 3 次重试
@@ -66,21 +67,31 @@ jobs:
                   put = dict(body)
                   if sha: put['sha'] = sha
                   code, res = req(base, 'PUT', put)
-                  print('上传', name, 'HTTP', code,
+                  print('上传', folder + '/' + name, 'HTTP', code,
                         res.get('message', '')[:80], '尝试', attempt + 1, flush=True)
                   if code in (200, 201): return 0
                   import time; time.sleep(5)
               return 1
+          def version_name():
+              # 版本名从本轮生成的版本信息真源读取，不与 BUILD_NAME 脱节
+              for line in open('/tmp/version_info.txt', encoding='utf-8', errors='replace'):
+                  if line.startswith('应用版本 versionName :'):
+                      return line.split(':', 1)[1].strip()
+              return 'unknown'
           if sys.argv[1] == 'read':
               read_text(sys.argv[2], sys.argv[3])
-          else:
-              sys.exit(upload(sys.argv[2], sys.argv[3]))
+          elif sys.argv[1] == 'upload':
+              sys.exit(upload_to(sys.argv[2], sys.argv[3], 'apk'))
+          elif sys.argv[1] == 'upload_old':
+              # 每次出包在 old_apk 留一份带版本号的副本
+              sys.exit(upload_to(sys.argv[2],
+                  '草坪铲铲-植物防线-v%s.apk' % version_name(), 'old_apk'))
           PYEOF
 
           (
             set -e
             echo "=== 0. 构建参数（版本与签名的唯一真源） ==="
-            BUILD_NAME="8.20.0"
+            BUILD_NAME="8.21.0"
             # 独立仓库的 run_number 从 1 起，加基数保证高于旧仓库最后一次
             # 构建号（56），手机可直接覆盖安装；之后仍每次递增。
             BUILD_NUMBER="$((GITHUB_RUN_NUMBER + 1000))"
@@ -435,3 +446,5 @@ jobs:
           fi
           python3 /tmp/gh_api.py upload /tmp/version_info.txt 版本与签名信息.txt
           python3 /tmp/gh_api.py upload /tmp/final.apk 草坪铲铲-植物防线.apk
+          # 旧包留存：带版本号复制一份，后续升级仍可找回历史安装包
+          python3 /tmp/gh_api.py upload_old /tmp/final.apk || true
