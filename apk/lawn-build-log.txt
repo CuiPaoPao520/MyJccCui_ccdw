@@ -1,7 +1,7 @@
 === 0. 构建参数（版本与签名的唯一真源） ===
-versionName=8.26.0  versionCode=1156  sign=4C2F605152CF
+versionName=8.27.0  versionCode=1157  sign=4C2F605152CF
 === 1. 读取项目包（走接口，避开 CDN 缓存） ===
-读取 lawn-project.zip 10148370 字节
+读取 lawn-project.zip 12676572 字节
 Archive:  lawn-project.zip
   inflating: src/lib/main.dart       
   inflating: src/pubspec.yaml        
@@ -236,10 +236,66 @@ Archive:  lawn-project.zip
   inflating: src/assets/ui/emblem/D_heart.png  
   inflating: src/assets/ui/emblem/D_mage.png  
   inflating: src/assets/ui/emblem/D_thunder.png  
+  inflating: src/assets/ui/equip/swift.png  
+  inflating: src/assets/ui/equip/giant.png  
+  inflating: src/assets/ui/equip/hurricane.png  
+  inflating: src/assets/ui/equip/spear.png  
+  inflating: src/assets/ui/equip/bloodthirster.png  
+  inflating: src/assets/ui/equip/phantom.png  
+  inflating: src/assets/ui/equip/warmog.png  
+  inflating: src/assets/ui/equip/thornrod.png  
+  inflating: src/assets/ui/equip/redemption.png  
+  inflating: src/assets/ui/equip/sunfire.png  
+  inflating: src/assets/ui/equip/guardian.png  
+  inflating: src/assets/ui/equip/verdant.png  
+  inflating: src/assets/ui/equip/deathcap.png  
+  inflating: src/assets/ui/equip/archangel.png  
+  inflating: src/assets/ui/equip/gunblade.png  
+  inflating: src/assets/ui/equip/abyssal.png  
+  inflating: src/assets/ui/equip/manablade.png  
+  inflating: src/assets/ui/equip/frozenheart.png  
+  inflating: src/assets/ui/equip/deathblade.png  
+  inflating: src/assets/ui/equip/edge.png  
+  inflating: src/assets/ui/equip/dragonclaw.png  
+  inflating: src/assets/ui/equip/vitalheart.png  
+  inflating: src/assets/ui/equip/gargoyle.png  
+  inflating: src/assets/ui/equip/thiefgloves.png  
+  inflating: src/assets/ui/equip/guinsoo.png  
+  inflating: src/assets/ui/equip/crescent.png  
+  inflating: src/assets/ui/emblem/pitcher.png  
+  inflating: src/assets/ui/emblem/mushroom.png  
+  inflating: src/assets/ui/emblem/wisdom.png  
+  inflating: src/assets/ui/emblem/battle.png  
+  inflating: src/assets/ui/emblem/bulwark.png  
+  inflating: src/assets/ui/emblem/panbow.png  
+  inflating: src/assets/ui/emblem/panbelt.png  
+  inflating: src/assets/ui/emblem/panrod.png  
+  inflating: src/assets/ui/emblem/pantear.png  
+  inflating: src/assets/ui/emblem/pansword.png  
+  inflating: src/assets/ui/emblem/pancloak.png  
+  inflating: src/assets/ui/emblem/em_nut.png  
+  inflating: src/assets/ui/emblem/em_flower.png  
+  inflating: src/assets/ui/emblem/em_bounty.png  
+  inflating: src/assets/ui/emblem/em_frost.png  
+  inflating: src/assets/ui/emblem/em_blaze.png  
+  inflating: src/assets/ui/emblem/em_blast.png  
+  inflating: src/assets/ui/emblem/em_warrior.png  
+  inflating: src/assets/ui/emblem/em_shooter.png  
+  inflating: src/assets/ui/emblem/em_mage.png  
+  inflating: src/assets/ui/emblem/em_tank.png  
+  inflating: src/assets/ui/emblem/em_support.png  
+  inflating: src/assets/ui/emblem/goldbag.png  
+  inflating: src/assets/ui/emblem/em_fortune.png  
+  inflating: src/assets/ui/emblem/em_thunder.png  
+  inflating: src/assets/ui/emblem/em_arcane.png  
+  inflating: src/assets/ui/emblem/em_vest_spat.png  
+  inflating: src/assets/ui/emblem/em_vest_pan.png  
+  inflating: src/assets/ui/emblem/em_glove_spat.png  
+  inflating: src/assets/ui/emblem/em_glove_pan.png  
 total 580
-drwxr-xr-x 6 runner runner   4096 Dec 21 10:08 assets
-drwxr-xr-x 2 runner runner   4096 Dec 21 10:08 icons
-drwxr-xr-x 2 runner runner   4096 Dec 21 10:08 lib
+drwxr-xr-x 6 runner runner   4096 Dec 22 01:42 assets
+drwxr-xr-x 2 runner runner   4096 Dec 22 01:42 icons
+drwxr-xr-x 2 runner runner   4096 Dec 22 01:42 lib
 -rwxrwxrwx 1 runner runner    449 Dec 19 22:25 pubspec.yaml
 -rwxrwxrwx 1 runner runner  13647 Dec 12 07:30 兑换码.html
 -rwxrwxrwx 1 runner runner   7220 Dec 20 09:59 全局一致性检查清单_89株.md
@@ -255,9 +311,9 @@ drwxr-xr-x 2 runner runner   4096 Dec 21 10:08 lib
 -rwxrwxrwx 1 runner runner  24935 Dec 20 08:22 第7轮_植物动态素材升级_61-70.md
 -rwxrwxrwx 1 runner runner  24752 Dec 20 09:45 第8轮_植物动态素材升级_71-80.md
 -rwxrwxrwx 1 runner runner  23902 Dec 20 09:56 第9轮_植物动态素材升级_81-89.md
--rwxrwxrwx 1 runner runner   3478 Dec 21  2026 纹章图标AD双体系落地说明.md
+-rwxrwxrwx 1 runner runner   3478 Dec 21 12:15 纹章图标AD双体系落地说明.md
 -rwxrwxrwx 1 runner runner   3774 Dec 21 09:52 结算延迟与伤害统计栏说明.md
--rwxrwxrwx 1 runner runner   7331 Dec 21  2026 金铲铲装备移植与伤害三通道说明.md
+-rwxrwxrwx 1 runner runner   7331 Dec 21 10:36 金铲铲装备移植与伤害三通道说明.md
 === 2. 准备固定签名密钥 ===
 读取 signing/keystore.base64.txt 3656 字节
 密钥来源：仓库签名文件（自测用，勿用于正式分发）
@@ -288,7 +344,7 @@ OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sha
 Downloading Linux x64 Dart SDK from Flutter engine a18df97ca57a249df5d8d68cd0820600223ce262...
   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
                                  Dload  Upload  Total   Spent   Left   Speed
-  0      0   0      0   0      0      0      0                              0 64 203.5M  64 132.1M   0      0 129.1M      0   00:01   00:01         129.3M100 203.5M 100 203.5M   0      0 156.4M      0   00:01   00:01         129.3M100 203.5M 100 203.5M   0      0 156.4M      0   00:01   00:01         129.3M100 203.5M 100 203.5M   0      0 156.4M      0   00:01   00:01         129.3M
+  0      0   0      0   0      0      0      0                              0100 203.5M 100 203.5M   0      0 267.3M      0                              0100 203.5M 100 203.5M   0      0 267.2M      0                              0100 203.5M 100 203.5M   0      0 267.2M      0                              0
 Building flutter tool...
 Resolving dependencies...
 Downloading packages...
@@ -427,14 +483,14 @@ Tools • Dart 3.5.4 • DevTools 2.37.3
   ║ 'flutter config --no-cli-animations'.                                      ║
   ╚════════════════════════════════════════════════════════════════════════════╝
 
-Downloading Material fonts...                                      218ms
-Downloading Gradle Wrapper...                                       12ms
-Downloading package sky_engine...                                   88ms
-Downloading package flutter_gpu...                                  30ms
-Downloading flutter_patched_sdk tools...                           174ms
-Downloading flutter_patched_sdk_product tools...                   151ms
-Downloading linux-x64 tools...                                     859ms
-Downloading linux-x64/font-subset tools...                          91ms
+Downloading Material fonts...                                      205ms
+Downloading Gradle Wrapper...                                        7ms
+Downloading package sky_engine...                                  175ms
+Downloading package flutter_gpu...                                 113ms
+Downloading flutter_patched_sdk tools...                           256ms
+Downloading flutter_patched_sdk_product tools...                   233ms
+Downloading linux-x64 tools...                                     981ms
+Downloading linux-x64/font-subset tools...                         159ms
 Recreating project ....
   README.md (created)
   test/widget_test.dart (created)
@@ -1419,12 +1475,12 @@ Downloading packages...
 Got dependencies!
 22 packages have newer versions incompatible with dependency constraints.
 Try `flutter pub outdated` for more information.
-Downloading android-arm-profile/linux-x64 tools...                 255ms
-Downloading android-arm-release/linux-x64 tools...                 122ms
-Downloading android-arm64-profile/linux-x64 tools...               128ms
-Downloading android-arm64-release/linux-x64 tools...               110ms
-Downloading android-x64-profile/linux-x64 tools...                 112ms
-Downloading android-x64-release/linux-x64 tools...                 104ms
+Downloading android-arm-profile/linux-x64 tools...                 332ms
+Downloading android-arm-release/linux-x64 tools...                 194ms
+Downloading android-arm64-profile/linux-x64 tools...               228ms
+Downloading android-arm64-release/linux-x64 tools...               216ms
+Downloading android-x64-profile/linux-x64 tools...                 219ms
+Downloading android-x64-release/linux-x64 tools...                 138ms
 
 Running Gradle task 'assembleRelease'...                        
 Warning: SDK processing. This version only understands SDK XML versions up to 3 but an SDK XML file of version 4 was encountered. This can happen if you use versions of Android Studio and the command-line tools that were released at different times.
@@ -1436,12 +1492,12 @@ Installing Android SDK Build-Tools 33.0.1 in /usr/local/lib/android/sdk/build-to
 "Install Android SDK Build-Tools 33.0.1 v.33.0.1" complete.
 "Install Android SDK Build-Tools 33.0.1 v.33.0.1" finished.
 Font asset "MaterialIcons-Regular.otf" was tree-shaken, reducing it from 1645184 to 2224 bytes (99.9% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
-Running Gradle task 'assembleRelease'...                          153.0s
-✓ Built build/app/outputs/flutter-apk/app-release.apk (33.8MB)
--rw-r--r-- 1 runner runner 33M Dec 21 10:11 src/build/app/outputs/flutter-apk/app-release.apk
+Running Gradle task 'assembleRelease'...                          158.0s
+✓ Built build/app/outputs/flutter-apk/app-release.apk (36.4MB)
+-rw-r--r-- 1 runner runner 35M Dec 22 01:45 src/build/app/outputs/flutter-apk/app-release.apk
 === 6. 剥离调试签名并用固定密钥重新签名 ===
 build-tools: /usr/local/lib/android/sdk/build-tools/37.0.0
-剥离完成：保留 347 个条目，移除 3 个签名文件
+剥离完成：保留 403 个条目，移除 3 个签名文件
 === 7. 双重校验：签名指纹 + 版本号 ===
 Verifies
 Verified using v1 scheme (JAR signing): true
@@ -1491,7 +1547,7 @@ WARNING: META-INF/kotlinx_coroutines_android.version not protected by signature.
 WARNING: META-INF/kotlinx_coroutines_core.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
 WARNING: META-INF/services/d1.b0 not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
 WARNING: META-INF/services/i1.v not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
-package: name='com.example.lawnshovel.lawn_shovel_defense' versionCode='1156' versionName='8.26.0' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'
+package: name='com.example.lawnshovel.lawn_shovel_defense' versionCode='1157' versionName='8.27.0' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'
 实际证书指纹: 4C2F605152CF8783A5E35DC579AFA3E66E31EC67F256D50A2E06310334C35E22
 预期证书指纹: 4C2F605152CF8783A5E35DC579AFA3E66E31EC67F256D50A2E06310334C35E22
 版本与签名校验全部通过
@@ -1499,16 +1555,16 @@ package: name='com.example.lawnshovel.lawn_shovel_defense' versionCode='1156' ve
 <stdin>:17: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
 《草坪铲铲：植物防线》版本与签名信息
 ================================
-应用版本 versionName : 8.26.0
-构建号   versionCode : 1156（每次构建递增，保证可覆盖升级）
+应用版本 versionName : 8.27.0
+构建号   versionCode : 1157（每次构建递增，保证可覆盖升级）
 签名证书 SHA-256     : 4C:2F:60:51:52:CF:87:83:A5:E3:5D:C5:79:AF:A3:E6:6E:31:EC:67:F2:56:D5:0A:2E:06:31:03:34:C3:5E:22
 签名主体             : CN=Lawn Shovel Defense, OU=Self Test, O=Yuanbao, C=CN
 签名密钥             : 固定密钥，后续所有构建一致
 v1 签名              : 通过
 v2 签名              : 通过
 v3 签名              : 通过
-构建任务             : https://github.com/CuiPaoPao520/MyJccCui_ccdw/actions/runs/50776941039
-构建时间             : 2026-12-21 10:11:23 UTC
+构建任务             : https://github.com/CuiPaoPao520/MyJccCui_ccdw/actions/runs/50947069663
+构建时间             : 2026-12-22 01:45:45 UTC
 高速直链             : https://github.com/CuiPaoPao520/MyJccCui_ccdw/raw/main/apk/%E8%8D%89%E5%9D%AA%E9%93%B2%E9%93%B2-%E6%A4%8D%E7%89%A9%E9%98%B2%E7%BA%BF.apk
 
 说明：本密钥用于自测分发，保证手机上可直接覆盖安装。
