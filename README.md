@@ -1,7 +1,7 @@
 # 铲铲大王：小崔自制版
 
 横屏自走棋 × 植物防线玩法的 Android 单机项目，独立构建仓库。
-当前版本 **v8.38.0**（versionCode 1168）｜ Flutter 3.24.5 ｜ 单文件 Dart（`lib/main.dart`，约 6.2 万行）｜ 无后端、无第三方包。
+当前版本 **v8.38.0**（versionCode 1169）｜ Flutter 3.24.5 ｜ 单文件 Dart（`lib/main.dart`，约 6.2 万行）｜ 无后端、无第三方包。
 
 > **拿到仓库链接想复现？直接看 [`复现文档.md`](复现文档.md)，四种路径一步步照做即可。**
 > **查每次更新做了什么、素材包与说明在哪？看 [`updates/README.md`](updates/README.md) 更新归档索引。**
